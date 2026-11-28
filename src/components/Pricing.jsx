@@ -1,5 +1,6 @@
 import { pricing } from '../config.js'
 import { cx, formatRupees, priceBookingMessage, whatsappLink } from '../lib.js'
+import { shownTypeSlugs } from '../mehndiTypes.js'
 import { typeCardId } from './MehndiTypes.jsx'
 import Badge from './ui/Badge.jsx'
 import Button from './ui/Button.jsx'
@@ -19,6 +20,8 @@ const prefix = pricing.pricePrefix?.trim()
  * The visible link is 32px tall; an invisible ::after layer makes the tap area 44px.
  */
 function SeeDesignsLink({ design, className }) {
+  // No link when that type's card is hidden (show: false in config), e.g. Mandala until Kamna's photo is added.
+  if (!shownTypeSlugs.has(design.slug)) return null
   return (
     <a
       href={`#${typeCardId(design.slug)}`}

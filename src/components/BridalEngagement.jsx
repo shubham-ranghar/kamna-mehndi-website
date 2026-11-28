@@ -1,4 +1,4 @@
-import { mehndiTypes } from '../config.js'
+import { mehndiTypes, showReviews } from '../config.js'
 import MehndiTypes from './MehndiTypes.jsx'
 import Testimonials from './Testimonials.jsx'
 import Section, { anchorOffset } from './ui/Section.jsx'
@@ -6,7 +6,7 @@ import SectionHeading from './ui/SectionHeading.jsx'
 
 /**
  * "Bridal & Engagement Mehndi": the 8 mehndi types (one photo each), with the
- * bridal reviews carousel directly below it in the same section.
+ * bridal reviews carousel directly below it in the same section (only when showReviews is true).
  * Two standard bands (blush, then ivory) keep the page's alternating rhythm.
  */
 export default function BridalEngagement() {
@@ -19,7 +19,8 @@ export default function BridalEngagement() {
         <MehndiTypes />
       </Section>
 
-      <Testimonials />
+      {/* Hidden while showReviews is false in config.js (the review data is kept) */}
+      {showReviews && <Testimonials />}
     </section>
   )
 }

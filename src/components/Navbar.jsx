@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { navLinks, site } from '../config.js'
-import { whatsappLink } from '../lib.js'
+import { site } from '../config.js'
+import { menuLinks, whatsappLink } from '../lib.js'
 import Button from './ui/Button.jsx'
 import Container from './ui/Container.jsx'
 import { CloseIcon, MenuIcon } from './ui/Icons.jsx'
@@ -69,7 +69,7 @@ export default function Navbar() {
 
         {/* Desktop links */}
         <ul className="hidden items-center gap-1 lg:flex">
-          {navLinks.map((link) => (
+          {menuLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
@@ -117,7 +117,7 @@ export default function Navbar() {
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-h))] overflow-y-auto overscroll-contain border-t border-gold/30 bg-ivory shadow-[0_18px_30px_-20px_rgb(59_42_37/0.45)] lg:hidden"
       >
         <Container as="ul" className="py-2">
-          {navLinks.map((link) => (
+          {menuLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}

@@ -1,10 +1,10 @@
 # Photo credits
 
-These are **temporary stock photos** used in the "Bridal & Engagement Mehndi" types section
+These were **temporary stock photos** used in the "Bridal & Engagement Mehndi" types section
 until Kamna's own photos are added. They are not Kamna's work. This file is for your records
 only: it is not part of the website and is never published with it.
 
-Except the Mandala photo (see its row: source and licence unknown), all photos were downloaded from their photo pages on 28 November 2026, then resized to
+All photos listed here were downloaded from their photo pages on 28 November 2026, then resized to
 1000 px wide WebP files. Both licenses allow free use, including commercial use, without
 attribution. They do not allow selling the photos unaltered on their own.
 
@@ -18,7 +18,7 @@ attribution. They do not allow selling the photos unaltered on their own.
 | Indian Traditional | none: uses Kamna's own photo `src/assets/types/real/indian-traditional.webp` | none | none | none | none | none |
 | Rajasthani | none: uses Kamna's own photo `src/assets/types/real/rajasthani.webp` | none | none | none | none | none |
 | Arabic | none: uses Kamna's own photo `src/assets/types/real/arabic.webp` | none | none | none | none | none |
-| Mandala | `src/assets/types/stock/mandala.webp` | Supplied by the site owner on 28 November 2026 (not Kamna's work) | Original source unknown | Unknown | **NOT CONFIRMED**: no licence on record. Replace with Kamna's own photo or a licensed one before sharing the site widely | `c975c25624b57007758402588a53418d` |
+| Mandala | none: the old stock photo (source and licence unknown) was **removed**. The Mandala card is hidden (`show: false` in `config.js`) until Kamna's own photo `src/assets/types/real/mandala.webp` is added | none | none | none | none | none |
 | Modern Contemporary | none: uses Kamna's own photo `src/assets/types/real/modern-contemporary.webp` | none | none | none | none | none |
 | Minimal & Simple | none: uses Kamna's own photo `src/assets/types/real/minimal-simple.webp` | none | none | none | none | none |
 

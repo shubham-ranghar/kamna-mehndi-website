@@ -51,8 +51,8 @@ Open **`src/config.js`** in any text editor (Notepad works, but the free
 | Menu links | Section **4** |
 | Top banner text and the 3 trust points | Section **5. HERO** |
 | About text | Section **6. ABOUT** |
-| Gallery photos and their descriptions | Section **7. BRIDAL & ENGAGEMENT GALLERY** |
-| Reviews / testimonials | Section **8. BRIDAL FEEDBACK** |
+| Mehndi types (one photo each), and hiding a type | Section **7. BRIDAL & ENGAGEMENT MEHNDI** |
+| Reviews / testimonials, and showing or hiding them (`showReviews`) | Section **8. BRIDAL FEEDBACK** |
 | Prices, "Starting from" text, which designs get the big cards | Section **9. PRICING** |
 | "100+ Happy Customers" numbers and the photo wall | Section **10** |
 | Frequently asked questions | Section **11. FAQ** |
@@ -74,6 +74,9 @@ Each place becomes its own choice in the form, and "Other" is always added at th
   The price under each photo and the price range Google shows update by themselves.
 - Look for the words **PLACEHOLDER** and **SAMPLE**. They mark details that are made up
   and must be replaced before you share the site.
+
+**Reviews are hidden for now:** `showReviews` in section 8 is `false`, so the Reviews section and the
+"Reviews" menu link do not show. Once the reviews are real, change it to `true`.
 
 **Replacing the sample reviews:** each sample review has the line `sample: true,`.
 Change the name, date, photo and quote to a real customer's, then **delete the line
@@ -99,7 +102,7 @@ All photos live in **`public/images/`**, in these folders:
 - Use **JPG or WebP** files, about **1200 px wide** (the photos of Kamna can be portrait, 4:5), and
   **under 200 KB each** so the site stays fast on mobile data. Free tool to shrink photos:
   <https://squoosh.app>.
-- Gallery photos look best in **portrait shape (4:5)**, e.g. 1200 × 1500 px.
+- Mehndi type photos look best in **portrait shape (4:5)**, e.g. 1200 × 1500 px.
 
 **Two ways to replace a photo:**
 
@@ -141,7 +144,7 @@ delete the matching file from `src/assets/types/stock/` and its row in `CREDITS.
 - [x] Indian Traditional: `src/assets/types/real/indian-traditional.webp` (done: Kamna's own photo is in place)
 - [x] Rajasthani: `src/assets/types/real/rajasthani.webp` (done: Kamna's own photo is in place)
 - [x] Arabic: `src/assets/types/real/arabic.webp` (done: Kamna's own photo is in place)
-- [ ] Mandala: `src/assets/types/real/mandala.webp` (replaces `stock/mandala.webp`; **urgent**: the current Mandala photo has no confirmed licence, see `CREDITS.md`)
+- [ ] Mandala: `src/assets/types/real/mandala.webp`. The old stock photo had no confirmed licence and was removed, so the Mandala card is **hidden** for now. After saving Kamna's photo, change `show: false` to `show: true` on the Mandala line in `config.js` section 7 (its price in Pricing is always shown)
 - [x] Modern Contemporary: `src/assets/types/real/modern-contemporary.webp` (done: Kamna's own photo is in place)
 - [x] Minimal & Simple: `src/assets/types/real/minimal-simple.webp` (done: Kamna's own photo is in place)
 

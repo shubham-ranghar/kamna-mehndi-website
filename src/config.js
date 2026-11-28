@@ -88,6 +88,7 @@ export const business = {
 /* --------------------------------------------------------------------------
  * 4. MENU LINKS (top of the page)
  *    "href" must match a section id. You can rename the "label" freely.
+ *    The "Reviews" link only shows when showReviews (section 8) is true.
  * ------------------------------------------------------------------------ */
 export const navLinks = [
   { label: 'Home', href: '#home' },
@@ -159,6 +160,8 @@ export const about = {
  *    (Portrait 4:5 photos look best, about 1000 px wide, under 200 KB.)
  *
  *    TYPES - shown in this order.
+ *    - show: false hides that type's card (and its big photo view). Its price still shows
+ *      in section 9. Set it back to true once Kamna's own photo for that type is in place.
  *    - name / description: change freely (description shows only in the big photo view).
  *    - shortName (optional): a shorter name shown on the card on phones, so it fits one line.
  *      The full name is still used on bigger screens and in the big photo view.
@@ -182,8 +185,9 @@ export const mehndiTypes = {
     { name: 'Rajasthani', slug: 'rajasthani', description: 'I love bold Rajasthani patterns with figures, jharokhas and beautifully dense detail.' },
     // Kamna's photo for this type: src/assets/types/real/arabic.webp  (which types still need one: README checklist)
     { name: 'Arabic', slug: 'arabic', description: 'I draw flowing Arabic vines and bold flowers with lovely open space, elegant and quick.' },
-    // Kamna's photo for this type: src/assets/types/real/mandala.webp  (which types still need one: README checklist)
-    { name: 'Mandala', slug: 'mandala', description: 'I build circular mandalas that look balanced and beautiful from the centre outwards.' },
+    // HIDDEN until Kamna's own photo is saved as src/assets/types/real/mandala.webp - then change show to true.
+    // (The old stock photo had no confirmed licence and was removed.)
+    { name: 'Mandala', slug: 'mandala', show: false, description: 'I build circular mandalas that look balanced and beautiful from the centre outwards.' },
     // Kamna's photo for this type: src/assets/types/real/modern-contemporary.webp  (which types still need one: README checklist)
     { name: 'Modern Contemporary', shortName: 'Modern', slug: 'modern-contemporary', description: 'I design fresh, modern patterns with clean lines for brides who want something different.' },
     // Kamna's photo for this type: src/assets/types/real/minimal-simple.webp  (which types still need one: README checklist)
@@ -197,7 +201,13 @@ export const mehndiTypes = {
  *    Replace them with real reviews. When a review is real, delete the line
  *    "sample: true," and the "Sample review" note disappears from the site.
  *    Photo: a small square photo (about 200 x 200) in public/images/testimonials
+ *
+ *    showReviews: false = the whole Reviews section is hidden, and so is the
+ *    "Reviews" menu link. The reviews below are kept. Change it to true once
+ *    the reviews are real.
  * ------------------------------------------------------------------------ */
+export const showReviews = false
+
 export const testimonials = {
   eyebrow: 'Bridal Feedback',
   title: 'Words from My Brides',
@@ -396,7 +406,7 @@ export const faq = {
     },
     {
       question: 'Do you come home or to the venue?',
-      answer: `Yes, I come to your home or venue in ${serviceAreaWords}. If your event is outside these areas, message me and we can check. Travel charges may apply.`,
+      answer: `Yes, I come to your home or venue in ${serviceAreaWords}. If your event is outside these areas, message me and I can check. Travel charges may apply.`,
     },
     {
       question: 'How do I get a dark mehndi stain?',

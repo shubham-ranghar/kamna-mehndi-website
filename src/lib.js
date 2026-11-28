@@ -1,4 +1,7 @@
-import { contact, hero, pricing, site } from './config.js'
+import { contact, hero, navLinks, pricing, showReviews, site } from './config.js'
+
+/** Menu links that point at a section that is actually on the page (no "Reviews" while reviews are hidden). */
+export const menuLinks = navLinks.filter((link) => showReviews || link.href !== '#reviews')
 
 /** e.g. "*Location:* (Rishikesh / Dehradun / Other)" - the visitor keeps the one that applies. */
 const locationPromptLine = `*Location:* (${contact.locationOptions.join(' / ')})`

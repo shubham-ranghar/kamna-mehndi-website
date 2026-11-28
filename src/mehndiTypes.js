@@ -125,10 +125,11 @@ function fromPrice(slug) {
 }
 
 /**
- * Everything the types grid needs, in config order. Each entry's image belongs to THAT slug only:
+ * Everything the types grid needs, in config order, leaving out types with show: false.
+ * Each entry's image belongs to THAT slug only:
  * [{ name, slug, description, price, image: { src, alt, width, height }, source: 'real' | 'stock' | 'placeholder' }]
  */
-export const typeCards = mehndiTypes.types.map((type, index) => {
+export const typeCards = mehndiTypes.types.filter((type) => type.show !== false).map((type, index) => {
   const source = real[type.slug] ? 'real' : stock[type.slug] ? 'stock' : 'placeholder'
   const src = source === 'real' ? real[type.slug] : source === 'stock' ? stock[type.slug] : placeholder(type, index)
   // Alt text is read aloud / used by Google, never shown on the page.
@@ -151,3 +152,6 @@ export const typeCards = mehndiTypes.types.map((type, index) => {
     },
   }
 })
+
+/** Slugs of the type cards on the page, so other sections only link to cards that exist. */
+export const shownTypeSlugs = new Set(typeCards.map((type) => type.slug))
