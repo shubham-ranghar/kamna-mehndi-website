@@ -114,6 +114,66 @@ function Field({ label, name, error, optional, hint, children }) {
   )
 }
 
+/**
+ * A required choice shown as a row of buttons (replaces a <select>, whose popup cannot be styled).
+ * Real radio inputs inside a <fieldset>: arrow keys move between options, and screen readers
+ * read the legend and the chosen option. The radio is visually hidden; the <span> after it is
+ * the visible button, styled from the radio's state with peer-checked / peer-focus-visible.
+ */
+function ChoiceGroup({ legend, name, options, value, onChange, error }) {
+  const id = useId()
+  const errorId = `${id}-error`
+  return (
+    <fieldset className="min-w-0">
+      <legend className="block text-base text-cocoa">
+        {legend}
+        <span aria-hidden="true" className="text-maroon"> *</span>
+      </legend>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {options.map((option) => (
+          <label key={option} className="relative min-w-0 flex-auto cursor-pointer">
+            <input
+              type="radio"
+              name={name}
+              value={option}
+              checked={value === option}
+              onChange={onChange}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? errorId : undefined}
+              className="peer sr-only"
+            />
+            <span
+              className={cx(
+                // 8px radius like the site buttons; same padding as the text fields, so the same height (48px or more).
+                'flex min-h-12 items-center justify-center rounded-lg border bg-ivory px-4 py-3 text-base whitespace-nowrap text-cocoa',
+                'transition-colors duration-200 hover:border-maroon motion-reduce:transition-none',
+                error ? 'border-maroon' : 'border-cocoa/60',
+                'peer-checked:border-maroon peer-checked:bg-maroon peer-checked:text-ivory',
+                // The site's focus ring (index.css :focus-visible), shown on the button the hidden radio belongs to.
+                'peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-maroon',
+              )}
+            >
+              {option}
+            </span>
+          </label>
+        ))}
+      </div>
+      {error && (
+        <p id={errorId} className="mt-2 text-sm text-maroon">
+          {error}
+        </p>
+      )}
+    </fieldset>
+  )
+}
+
+/** Focuses a form control by name. For a radio group: the chosen option, or else the first one. */
+function focusField(form, name) {
+  const field = form.elements[name]
+  if (field instanceof RadioNodeList) ([...field].find((radio) => radio.checked) ?? field[0])?.focus()
+  else field?.focus()
+}
+
 /* ---------- section ---------- */
 
 export default function Contact() {
@@ -139,7 +199,7 @@ export default function Contact() {
 
     const firstInvalid = fieldOrder.find((field) => found[field])
     if (firstInvalid) {
-      formRef.current.elements[firstInvalid]?.focus()
+      focusField(formRef.current, firstInvalid)
       setSentLink(null)
       return
     }
@@ -180,14 +240,14 @@ export default function Contact() {
             <h3 className="text-h3">Send an Enquiry</h3>
             <p className="mt-2 mb-5 text-base md:mb-6">Fill this in and WhatsApp will open with your details ready to send to me.</p>
 
+            {/* 640px and wider: Name | Phone, then Event type across the full width (room for its buttons),
+                then Event date | Location. The order on screen is the tab order. */}
             <form ref={formRef} noValidate onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2 md:gap-6">
-              <div className="sm:col-span-2">
-                <Field label="Your name" name="name" error={errors.name}>
-                  {(props) => (
-                    <input {...props} type="text" autoComplete="name" value={values.name} onChange={update} placeholder="e.g. Priya Sharma" />
-                  )}
-                </Field>
-              </div>
+              <Field label="Your name" name="name" error={errors.name}>
+                {(props) => (
+                  <input {...props} type="text" autoComplete="name" value={values.name} onChange={update} placeholder="e.g. Priya Sharma" />
+                )}
+              </Field>
 
               <Field label="Phone number" name="phone" error={errors.phone} hint="10-digit mobile number">
                 {(props) => (
@@ -204,39 +264,29 @@ export default function Contact() {
                 )}
               </Field>
 
-              <Field label="Event type" name="eventType" error={errors.eventType}>
-                {(props) => (
-                  <select {...props} value={values.eventType} onChange={update}>
-                    <option value="" disabled>
-                      Choose one
-                    </option>
-                    {contact.eventTypes.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
-                      </option>
-                    ))}
-                  </select>
-                )}
-              </Field>
+              <div className="sm:col-span-2">
+                <ChoiceGroup
+                  legend="Event type"
+                  name="eventType"
+                  options={contact.eventTypes}
+                  value={values.eventType}
+                  onChange={update}
+                  error={errors.eventType}
+                />
+              </div>
 
               <Field label="Event date" name="date" error={errors.date}>
                 {(props) => <input {...props} type="date" min={today} value={values.date} onChange={update} />}
               </Field>
 
-              <Field label="Location" name="location" error={errors.location}>
-                {(props) => (
-                  <select {...props} value={values.location} onChange={update}>
-                    <option value="" disabled>
-                      Choose your area
-                    </option>
-                    {contact.locationOptions.map((place) => (
-                      <option key={place} value={place}>
-                        {place}
-                      </option>
-                    ))}
-                  </select>
-                )}
-              </Field>
+              <ChoiceGroup
+                legend="Location"
+                name="location"
+                options={contact.locationOptions}
+                value={values.location}
+                onChange={update}
+                error={errors.location}
+              />
 
               {/* Only shown when "Other" is chosen above */}
               {values.location === OTHER && (

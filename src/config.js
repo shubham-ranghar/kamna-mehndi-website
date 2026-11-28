@@ -424,9 +424,9 @@ export const contact = {
   title: 'Book your date',
   line: 'Message me on WhatsApp, call me, or fill in the form below.',
   advanceNote: 'For a bridal date in the wedding season (November to February), please book early.',
-  // Options in the "Event Type" dropdown of the form.
+  // Options (buttons) for "Event type" in the form.
   eventTypes: ['Bridal', 'Engagement', 'Other'],
-  // Options in the "Location" dropdown, built from serviceArea in section 1.
+  // Options (buttons) for "Location" in the form, built from serviceArea in section 1.
   // Choosing "Other" shows a box to type the area or venue.
   locationOptions: [...serviceAreas, 'Other'],
 }
