@@ -1,9 +1,8 @@
 import { hero, site } from '../config.js'
 import { heroSizes, heroSrcset, whatsappLink } from '../lib.js'
 import Button from './ui/Button.jsx'
-import Container from './ui/Container.jsx'
 import { HeartIcon, HomeIcon, SparkleIcon, WhatsAppIcon } from './ui/Icons.jsx'
-import { anchorOffset } from './ui/Section.jsx'
+import Section from './ui/Section.jsx'
 
 const trustIcons = [HeartIcon, SparkleIcon, HomeIcon]
 
@@ -16,8 +15,15 @@ const trustIcons = [HeartIcon, SparkleIcon, HomeIcon]
  */
 export default function Hero() {
   return (
-    <section id="home" aria-labelledby="hero-title" className={`hero-height flex items-center bg-blush ${anchorOffset}`}>
-      <Container className="grid items-center gap-5 pt-6 pb-10 md:grid-cols-[minmax(0,1fr)_18rem] md:gap-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-16">
+    // padded={false}: the hero has its own spacing (it fills the first screen, see .hero-height in index.css)
+    <Section
+      id="home"
+      tone="blush"
+      padded={false}
+      aria-labelledby="hero-title"
+      className="hero-height flex items-center"
+      containerClassName="grid items-center gap-5 pt-6 pb-10 md:grid-cols-[minmax(0,1fr)_18rem] md:gap-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-16"
+    >
         {/* Text (first in reading order; shown under the photo on phones) */}
         <div className="min-w-0 text-center md:text-left">
           <p className="text-sm tracking-[0.3em] text-leaf uppercase">Mehndi Artist</p>
@@ -81,7 +87,6 @@ export default function Hero() {
             />
           </picture>
         </div>
-      </Container>
-    </section>
+    </Section>
   )
 }

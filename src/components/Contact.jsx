@@ -79,7 +79,7 @@ const fieldOrder = ['name', 'phone', 'eventType', 'date', 'location', 'locationO
 /* ---------- form field ---------- */
 
 const inputClass =
-  'mt-2 block min-h-12 w-full min-w-0 rounded-lg border bg-white px-4 py-3 text-base text-cocoa placeholder:text-cocoa/70 ' +
+  'mt-2 block min-h-12 w-full min-w-0 rounded-lg border bg-ivory px-4 py-3 text-base text-cocoa placeholder:text-cocoa/70 ' +
   'focus:border-maroon focus:outline-2 focus:outline-offset-0 focus:outline-maroon'
 
 function Field({ label, name, error, optional, hint, children }) {
@@ -98,7 +98,8 @@ function Field({ label, name, error, optional, hint, children }) {
         name,
         'aria-invalid': error ? true : undefined,
         'aria-describedby': describedBy,
-        className: cx(inputClass, error ? 'border-maroon' : 'border-gold/70'),
+        // cocoa/60 border: about 3.6:1 against the form background (WCAG asks 3:1 for field edges)
+        className: cx(inputClass, error ? 'border-maroon' : 'border-cocoa/60'),
       })}
       {hint && !error && (
         <p id={hintId} className="mt-1 text-sm">
@@ -176,7 +177,7 @@ export default function Contact() {
 
         {/* Enquiry form (opens WhatsApp, sends nothing anywhere else) */}
         <FadeIn className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-          <Card as="div" tone="blush" padded={false} className="p-5 lg:p-8">
+          <Card as="div" tone="blush">
             <h3 className="text-h3">Send an Enquiry</h3>
             <p className="mt-2 mb-5 text-base md:mb-6">Fill this in and WhatsApp will open with your details ready to send to me.</p>
 
@@ -273,11 +274,12 @@ export default function Contact() {
               </div>
 
               <div className="sm:col-span-2">
-                <Button type="submit" size="lg" className="w-full">
+                {/* size md + nowrap: stays on one line on a 320px phone (like the hero button) */}
+                <Button type="submit" className="w-full whitespace-nowrap">
                   <WhatsAppIcon className="size-5" />
                   Send on WhatsApp
                 </Button>
-                <p className="mt-3 text-center text-sm">Your details are not stored anywhere. They only go into your WhatsApp message.</p>
+                <p className="mt-3 text-center text-base">Your details are not stored anywhere. They only go into your WhatsApp message.</p>
                 <div aria-live="polite">
                   {sentLink && (
                     <p className="mt-3 text-center text-base text-leaf">
@@ -320,7 +322,7 @@ export default function Contact() {
               <span>Serving {site.serviceArea}, at your home or venue</span>
             </li>
           </ul>
-          <p className="mt-2 px-1 text-sm">{site.bookingNote}</p>
+          <p className="mt-2 px-1 text-base">{site.bookingNote}</p>
         </FadeIn>
 
         {/* Advance booking note (under the form on phones) */}

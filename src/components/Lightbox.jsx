@@ -156,7 +156,7 @@ export default function Lightbox({ images, index, label, onClose, onChange }) {
                 {image.title && <p className="font-heading text-h3 text-ivory">{image.title}</p>}
                 {image.description && <p className="mt-1 text-base text-ivory">{image.description}</p>}
                 {image.action && (
-                  <Button href={image.action.href} className="mt-4">
+                  <Button href={image.action.href} className="mt-4 border border-gold">
                     <WhatsAppIcon className="size-5" />
                     {image.action.label}
                     <span className="sr-only">

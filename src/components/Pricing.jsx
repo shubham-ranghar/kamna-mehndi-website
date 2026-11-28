@@ -57,9 +57,8 @@ export default function Pricing() {
               <Card
                 as="article"
                 featured={Boolean(design.badge)}
-                padded={false}
                 aria-labelledby={`price-${design.slug}`}
-                className="relative flex w-full flex-col p-5 lg:p-8"
+                className="relative flex w-full flex-col"
               >
                 {design.badge && (
                   <Badge className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap">
@@ -114,7 +113,7 @@ export default function Pricing() {
                   )}
                 >
                   <div className="min-w-0">
-                    <h4 className="font-body text-base leading-snug font-normal text-maroon md:font-heading md:text-2xl md:leading-tight md:font-semibold">
+                    <h4 className="font-heading text-xl leading-snug font-semibold text-maroon md:text-2xl md:leading-tight">
                       {design.name}
                     </h4>
                     {design.unit && <p className="text-sm leading-snug text-cocoa/80 md:mt-1 md:text-cocoa">{design.unit}</p>}
@@ -133,7 +132,7 @@ export default function Pricing() {
                   </div>
 
                   <div className="col-span-2 mt-2 hidden md:block">
-                    <p className="text-sm text-cocoa/80">{design.description}</p>
+                    <p className="text-base text-cocoa/80">{design.description}</p>
                     <SeeDesignsLink design={design} />
                   </div>
                 </li>

@@ -10,7 +10,7 @@ export function Logo({ className = '', tone = 'maroon' }) {
     <span className={`flex flex-col leading-none ${className}`}>
       {/* Smaller up to 360px so logo + Book Now + menu button fit a 320px phone on one line */}
       <span
-        className={`font-script text-[1.3rem] whitespace-nowrap min-[361px]:text-[1.6rem] sm:text-[2.1rem] ${tone === 'maroon' ? 'text-maroon' : 'text-ivory'}`}
+        className={`font-script text-[1.3rem] font-normal whitespace-nowrap min-[361px]:text-[1.6rem] sm:text-[2.1rem] ${tone === 'maroon' ? 'text-maroon' : 'text-ivory'}`}
       >
         {site.artistName}
       </span>

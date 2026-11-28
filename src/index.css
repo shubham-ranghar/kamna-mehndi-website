@@ -159,6 +159,13 @@
     text-wrap: balance;
   }
 
+  /* Cormorant Garamond is loaded in weight 600 only, so every use of it is 600
+     (otherwise the browser fakes a thin or bold version). In the base layer, so a
+     utility such as font-normal can still override it. */
+  .font-heading {
+    font-weight: 600;
+  }
+
   /* Clear, high-contrast focus ring for keyboard users */
   :focus-visible {
     outline: 3px solid var(--color-maroon);

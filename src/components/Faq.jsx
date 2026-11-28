@@ -17,7 +17,7 @@ function FaqItem({ item, open, onToggle }) {
 
   return (
     <Card as="li" padded={false} className="overflow-hidden">
-      <h3 className="font-body text-cocoa">
+      <h3 className="font-heading font-semibold text-cocoa">
         <button
           id={buttonId}
           type="button"
@@ -25,7 +25,7 @@ function FaqItem({ item, open, onToggle }) {
           aria-controls={panelId}
           onClick={onToggle}
           className={cx(
-            'flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left md:py-6 font-body text-base leading-snug font-normal text-cocoa hover:text-maroon',
+            'flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left md:py-6 font-heading text-xl leading-snug font-semibold text-cocoa hover:text-maroon',
             itemPadding,
           )}
         >

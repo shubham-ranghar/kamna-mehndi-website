@@ -110,9 +110,8 @@ export default function Testimonials() {
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`Review ${index + 1} of ${items.length}`}
-                padded={false}
                 // 85% wide + 16px gap: about 12% of the next card shows on phones
-                className="flex min-w-0 shrink-0 basis-[85%] snap-start flex-col p-5 md:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)] lg:p-8"
+                className="flex min-w-0 shrink-0 basis-[85%] snap-start flex-col md:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]"
               >
                 {/* SAMPLE note: disappears when you delete "sample: true" in config.js */}
                 {item.sample && (
