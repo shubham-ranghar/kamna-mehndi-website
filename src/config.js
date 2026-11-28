@@ -23,7 +23,8 @@
 export const site = {
   brandName: 'Kamna Ranghar - Mehndi Artist',
   artistName: 'Kamna Ranghar',
-  tagline: 'Bridal & Occasion Mehndi, Crafted with Love',
+  // Small line under the name in the menu bar (and in the footer). Sentence case.
+  role: 'Mehndi artist',
 
   // PLACEHOLDER: your website address after publishing (no "/" at the end).
   // Used for WhatsApp / Google link previews.
@@ -93,9 +94,9 @@ export const business = {
 export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Bridal & Engagement', href: '#bridal-engagement' },
-  { label: 'Pricing', href: '#pricing' },
+  { label: 'Prices', href: '#pricing' },
   { label: 'Reviews', href: '#reviews' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Book your date', href: '#contact' },
 ]
 
 /* --------------------------------------------------------------------------
@@ -115,27 +116,27 @@ export const hero = {
   // The full-size photo's real size in pixels (stops the page jumping while it loads).
   heroImageWidth: 752,
   heroImageHeight: 940,
-  intro: 'I create intricate traditional and modern mehndi with a deep, beautiful stain, for your wedding, your roka and every special day.',
+  // Big line under the name.
+  tagline: `Bridal and engagement mehndi in ${serviceAreaWords}`,
+  intro: 'I use natural henna and come to your home or venue. Bridal mehndi is what I am booked for most.',
   // Shorter intro shown on phones only (keep it under about 60 characters so it fits on 2 lines).
-  introShort: 'I create traditional & modern mehndi with a deep, rich stain.',
-  // The three short points shown in the strip below the banner.
-  // PLACEHOLDER: "100+" should match your real number of clients.
-  trustPoints: ['100+ Happy Clients', 'Bridal Specialist', `Home Service in ${site.serviceArea}`],
+  introShort: 'I use natural henna and come to your home or venue.',
+  // One plain line under the buttons. Keep the numbers the same as section 10.
+  trustLine: '100+ happy clients so far, 60+ of them brides.',
 }
 
 /* --------------------------------------------------------------------------
  * 6. ABOUT
  * ------------------------------------------------------------------------ */
 export const about = {
-  eyebrow: 'About Kamna',
   title: 'Namaste, I’m Kamna',
   paragraphs: [
-    'I am a mehndi artist with a special love for bridal mehndi. To me, a bride’s hands tell her story, and I put my whole heart into every line, from the first swirl to the last tiny dot.',
-    'I create both intricate traditional patterns and clean, modern designs, always using natural, organic henna for a rich, dark and long-lasting stain that looks beautiful in your photos.',
-    `Whether it is your wedding, your roka or a family celebration, I would love to be a small part of your happy day. I do mehndi at your home or venue across ${serviceAreaWords}.`,
+    'Most of my bookings are brides, so bridal mehndi is the work I know best: hands and feet, front and back, with the fine detail a wedding needs.',
+    'I use natural, organic henna. When you scrape it off, the stain is orange, and it turns deep brown over the next day or two.',
+    'I can put names, a wedding date or initials into your design. In my photos you can see a groom’s name written in Hindi and a wedding date on a bride’s hands.',
   ],
-  // Small tags shown under the text.
-  highlights: ['Natural organic henna', 'Dark, long-lasting stain', 'Traditional & modern designs'],
+  // A short plain list under the text.
+  highlights: ['Natural, organic henna', 'Bridal, engagement and guest mehndi', `At your home or venue in ${serviceAreaWords}`],
   // ABOUT PHOTO (portrait, 4:5 shape).
   // It is shown ONLY when it is a different photo from the one at the top of the page.
   // Right now it is the same file as the hero photo, so the About section shows just the
@@ -170,9 +171,8 @@ export const about = {
  * ------------------------------------------------------------------------ */
 export const mehndiTypes = {
   id: 'bridal-engagement',
-  eyebrow: 'Weddings • Roka • Sagai • Ring Ceremony',
   title: 'Bridal & Engagement Mehndi',
-  intro: 'From the big wedding day to your ring ceremony, I create intricate mehndi designs for every special moment.',
+  intro: 'I do mehndi for weddings, roka, sagai and ring ceremonies. Tap a photo to see the full design.',
 
   types: [
     // Kamna's photo for this type: src/assets/types/real/bridal.webp  (which types still need one: README checklist)
@@ -180,14 +180,14 @@ export const mehndiTypes = {
     // Kamna's photo for this type: src/assets/types/real/full-hand.webp  (which types still need one: README checklist)
     { name: 'Full Hand', slug: 'full-hand', description: 'I cover the whole hand, front and back, with rich detail for when you want it all.' },
     // Kamna's photo for this type: src/assets/types/real/indian-traditional.webp  (which types still need one: README checklist)
-    { name: 'Indian Traditional', slug: 'indian-traditional', description: 'I draw classic paisleys, peacocks and fine jaal work, the timeless mehndi of every Indian wedding.' },
+    { name: 'Indian Traditional', slug: 'indian-traditional', description: 'I draw classic paisleys, peacocks and fine jaal work, the mehndi you see at most Indian weddings.' },
     // Kamna's photo for this type: src/assets/types/real/rajasthani.webp  (which types still need one: README checklist)
-    { name: 'Rajasthani', slug: 'rajasthani', description: 'I love bold Rajasthani patterns with figures, jharokhas and beautifully dense detail.' },
+    { name: 'Rajasthani', slug: 'rajasthani', description: 'I draw bold Rajasthani patterns with figures, jharokhas and dense detail.' },
     // Kamna's photo for this type: src/assets/types/real/arabic.webp  (which types still need one: README checklist)
-    { name: 'Arabic', slug: 'arabic', description: 'I draw flowing Arabic vines and bold flowers with lovely open space, elegant and quick.' },
+    { name: 'Arabic', slug: 'arabic', description: 'I draw flowing Arabic vines and bold flowers with open space between them. It is quick to apply.' },
     // HIDDEN until Kamna's own photo is saved as src/assets/types/real/mandala.webp - then change show to true.
     // (The old stock photo had no confirmed licence and was removed.)
-    { name: 'Mandala', slug: 'mandala', show: false, description: 'I build circular mandalas that look balanced and beautiful from the centre outwards.' },
+    { name: 'Mandala', slug: 'mandala', show: false, description: 'I build round mandalas that grow from the centre outwards.' },
     // Kamna's photo for this type: src/assets/types/real/modern-contemporary.webp  (which types still need one: README checklist)
     { name: 'Modern Contemporary', shortName: 'Modern', slug: 'modern-contemporary', description: 'I design fresh, modern patterns with clean lines for brides who want something different.' },
     // Kamna's photo for this type: src/assets/types/real/minimal-simple.webp  (which types still need one: README checklist)
@@ -209,8 +209,7 @@ export const mehndiTypes = {
 export const showReviews = false
 
 export const testimonials = {
-  eyebrow: 'Bridal Feedback',
-  title: 'Words from My Brides',
+  title: 'Reviews from my brides',
   items: [
     {
       sample: true, // SAMPLE - delete this line once the review is real
@@ -265,34 +264,33 @@ export const testimonials = {
  *    - slug        leave alone: it must match a slug in section 7, so the
  *                  "See designs" link jumps to the right photo
  *    - featured    true = big card at the top. false = the "More designs" list
- *    - badge       optional small green tag on a big card, e.g. 'Most Popular'
+ *    - badge       optional short line of green text on a big card, e.g. 'Most popular'
  *
  *    pricePrefix is the small text above every price. Change it in this one
  *    place, or set it to '' to show only the price.
  * ------------------------------------------------------------------------ */
 export const pricing = {
-  eyebrow: 'Packages',
-  title: 'Mehndi Pricing',
-  intro: 'Simple, honest packages. Every design is made fresh for you, and I am happy to adjust to your needs.',
+  title: 'Prices',
+  intro: 'Every price here is a starting price. The final price depends on the design and the venue.',
   currency: '₹',
   pricePrefix: 'Starting from',
   moreTitle: 'More designs',
-  note: 'Prices may vary with design complexity and venue location. Travel charges may apply.',
+  note: 'Travel charges may apply.',
   designs: [
     {
       name: 'Bridal Mehndi',
       price: 3100,
       unit: 'Bridal design',
-      description: 'My most detailed work: fine, intricate patterns made for your wedding day.',
+      description: 'My most detailed work, made for your wedding day.',
       slug: 'bridal',
       featured: true,
-      badge: 'Most Popular',
+      badge: 'Most popular',
     },
     {
       name: 'Indian Traditional Mehndi',
       price: 3100,
       unit: 'Traditional design',
-      description: 'I draw classic paisleys, peacocks and fine jaal work in the timeless Indian style.',
+      description: 'I draw classic paisleys, peacocks and fine jaal work.',
       slug: 'indian-traditional',
       featured: true,
     },
@@ -300,7 +298,7 @@ export const pricing = {
       name: 'Arabic Mehndi',
       price: 300,
       unit: 'both hands',
-      description: 'I draw flowing vines and bold flowers with lovely open space.',
+      description: 'I draw flowing vines and bold flowers with open space between them.',
       slug: 'arabic',
       featured: false,
     },
@@ -340,7 +338,7 @@ export const pricing = {
       name: 'Full Hand Mehndi',
       price: 600,
       unit: 'full hands',
-      description: 'I fill the whole hand with rich, flowing detail.',
+      description: 'I fill the whole hand with flowing detail.',
       slug: 'full-hand',
       featured: false,
     },
@@ -349,16 +347,15 @@ export const pricing = {
 
 /* --------------------------------------------------------------------------
  * 10. HAPPY CUSTOMERS (numbers + photo wall)
- *     PLACEHOLDER NUMBERS - change to your real numbers.
+ *     The numbers are shown as they are (no counting animation).
  * ------------------------------------------------------------------------ */
 export const happyCustomers = {
-  eyebrow: 'Happy Customers',
-  title: 'Shared Smiles',
-  intro: 'Every booking is a celebration, and I am so grateful to every bride and family who trusted me.',
+  title: 'Happy customers',
+  intro: 'Real photos of my clients and their mehndi. Swipe to see more.',
   mainStat: { value: 100, suffix: '+', label: 'Happy Customers' },
   smallStats: [
-    { value: 60, suffix: '+', label: 'Brides' }, // PLACEHOLDER
-    { value: 5, suffix: '+', label: 'Years of Experience' }, // PLACEHOLDER
+    { value: 60, suffix: '+', label: 'Brides' },
+    { value: 5, suffix: '+', label: 'Years of Experience' },
   ],
   // Real photos of happy customers for the moving photo wall, shown in this order.
   // To add one: save it in public/images/customers/ (portrait 4:5, about 640 x 800,
@@ -386,8 +383,7 @@ export const happyCustomers = {
  *     PLACEHOLDER ANSWERS - check that each answer matches how you work.
  * ------------------------------------------------------------------------ */
 export const faq = {
-  eyebrow: 'Good to Know',
-  title: 'Frequently Asked Questions',
+  title: 'Questions brides ask me',
   items: [
     {
       question: 'How early should I book my bridal mehndi?',
@@ -414,7 +410,7 @@ export const faq = {
         'Keep the mehndi on for at least 6 to 8 hours (overnight is best) and avoid water for 12 hours after removing it. Scrape it off gently instead of washing, and keep your hands warm. The colour deepens over the next 24 to 48 hours.',
     },
     {
-      question: 'Can you do mehndi for our wedding guests too?',
+      question: 'Can you do mehndi for my wedding guests too?',
       answer:
         'Of course! I offer simple, pretty guest mehndi priced per hand, perfect for your mehndi night or sangeet. Tell me roughly how many guests and I will plan the time needed.',
     },
@@ -425,13 +421,20 @@ export const faq = {
  * 12. BOOKING / CONTACT
  * ------------------------------------------------------------------------ */
 export const contact = {
-  eyebrow: 'Let’s Talk',
-  title: 'Book Your Mehndi',
-  line: 'For bookings and availability, contact me directly.',
-  advanceNote: 'Advance booking recommended for bridal dates, especially in wedding season.',
+  title: 'Book your date',
+  line: 'Message me on WhatsApp, call me, or fill in the form below.',
+  advanceNote: 'For a bridal date in the wedding season (November to February), please book early.',
   // Options in the "Event Type" dropdown of the form.
   eventTypes: ['Bridal', 'Engagement', 'Other'],
   // Options in the "Location" dropdown, built from serviceArea in section 1.
   // Choosing "Other" shows a box to type the area or venue.
   locationOptions: [...serviceAreas, 'Other'],
+}
+
+/* --------------------------------------------------------------------------
+ * 13. FOOTER
+ * ------------------------------------------------------------------------ */
+export const footer = {
+  // One line under the name. The WhatsApp, Instagram and Call links come from section 1.
+  line: `${site.role}. I come to your home or venue in ${serviceAreaWords}.`,
 }

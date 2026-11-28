@@ -14,11 +14,12 @@ export function Logo({ className = '', tone = 'maroon' }) {
       >
         {site.artistName}
       </span>
-      {/* Subtitle: 14px, hidden on phones narrower than 375px (there is no room for it at 14px) */}
+      {/* Subtitle ("Mehndi artist", sentence case): 16px, hidden on phones narrower than 375px (no room for it there).
+          The only place it shows on the first screen. */}
       <span
-        className={`hidden pl-1 font-heading text-[0.875rem] tracking-[0.16em] whitespace-nowrap uppercase min-[375px]:block sm:tracking-[0.28em] ${tone === 'maroon' ? 'text-cocoa' : 'text-ivory'}`}
+        className={`hidden pl-1 font-heading text-base whitespace-nowrap min-[375px]:block ${tone === 'maroon' ? 'text-cocoa' : 'text-ivory'}`}
       >
-        Mehndi Artist
+        {site.role}
       </span>
     </span>
   )

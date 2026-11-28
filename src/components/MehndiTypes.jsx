@@ -4,7 +4,6 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js'
 import { typeCards } from '../mehndiTypes.js'
 import { bookingMessage, cx, instagramUrl, whatsappLink } from '../lib.js'
 import Lightbox from './Lightbox.jsx'
-import FadeIn from './ui/FadeIn.jsx'
 import { InstagramIcon } from './ui/Icons.jsx'
 import { anchorOffset } from './ui/Section.jsx'
 
@@ -80,7 +79,7 @@ export default function MehndiTypes() {
       {/* auto-rows-fr: every row is as tall as the tallest, so all 8 cards are the same height */}
       <ul className="grid auto-rows-fr grid-cols-2 gap-x-3 gap-y-5 min-[400px]:gap-x-4 md:grid-cols-3 md:gap-x-6 md:gap-y-8 lg:grid-cols-4">
         {typeCards.map((type, index) => (
-          <FadeIn as="li" key={type.slug} delay={(index % 4) * 60} className="flex min-w-0">
+          <li key={type.slug} className="flex min-w-0">
             <button
               ref={(element) => {
                 cardRefs.current[index] = element
@@ -92,14 +91,12 @@ export default function MehndiTypes() {
               aria-label={`${type.name}${type.price ? `, ${type.price.toLowerCase()}` : ''} - open larger photo`}
               className={cx(
                 'group flex w-full cursor-pointer flex-col rounded-2xl text-left',
-                'transition-[transform,box-shadow] duration-300 ease-out motion-reduce:transition-none',
-                'motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1',
                 'focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-maroon',
                 highlighted === type.slug && 'ring-4 ring-gold ring-offset-4 ring-offset-blush',
                 anchorOffset,
               )}
             >
-              <span className="block overflow-hidden rounded-2xl border border-gold/60 bg-ivory shadow-[0_14px_30px_-18px_rgb(59_42_37/0.55)] transition-shadow duration-300 group-hover:shadow-[0_22px_40px_-18px_rgb(59_42_37/0.6)] motion-reduce:transition-none">
+              <span className="block overflow-hidden rounded-2xl bg-ivory">
                 <img
                   src={type.image.src}
                   alt={type.image.alt}
@@ -108,11 +105,11 @@ export default function MehndiTypes() {
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  className="aspect-square w-full object-cover object-center transition-transform duration-500 ease-out motion-reduce:transition-none motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
+                  className="aspect-square w-full object-cover object-center"
                 />
               </span>
               {/* Phones: 18px, shortName if there is one, so every name fits one line. Tablet up: full name. */}
-              <span className="mt-2 block font-heading text-[1.125rem] leading-tight text-balance text-maroon md:mt-3 md:text-2xl">
+              <span className="mt-2 block font-heading text-[1.125rem] leading-tight text-balance text-maroon group-hover:underline group-hover:decoration-gold group-hover:underline-offset-4 md:mt-3 md:text-2xl">
                 {type.shortName ? (
                   <>
                     <span className="md:hidden">{type.shortName}</span>
@@ -124,11 +121,11 @@ export default function MehndiTypes() {
               </span>
               {type.price && <span className="mt-0.5 block text-sm text-cocoa/80 md:mt-1">{type.price}</span>}
             </button>
-          </FadeIn>
+          </li>
         ))}
       </ul>
 
-      <p className="mt-6 text-center md:mt-12">
+      <p className="mt-6 md:mt-12">
         <a
           href={instagramUrl}
           target="_blank"

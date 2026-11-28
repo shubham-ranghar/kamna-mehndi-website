@@ -13,11 +13,14 @@
                  their content always sits inside a <Container>.
 
    Sections      <Section>: py 48px mobile / 96px tablet / 112px desktop.
-                 Backgrounds alternate: hero blush, About ivory, Gallery blush,
+                 Backgrounds alternate: hero blush, About ivory, Types blush,
                  Reviews ivory, Pricing blush, Customers ivory, FAQ blush,
                  Contact ivory, footer maroon.
-                 Heading block (<SectionHeading>): label, 12px, H2, 16px, gold
-                 divider, 16px, intro, then 24px (48px from tablet) to content.
+                 Heading block (<SectionHeading>): H2, 12px (16px from tablet),
+                 intro, then 24px (48px from tablet) to content. Always
+                 left-aligned. No small caps labels, no dividers.
+   Motion        Nothing moves by itself or on scroll. Only things that answer a
+                 tap move (photo viewer, FAQ open/close, menu, button colours).
                  Every section and anchor target has scroll-margin-top = --nav-h.
 
    Spacing       Only 4, 8, 12, 16, 24, 32, 48, 64, 96 px
@@ -37,9 +40,9 @@
                    customer photo wall 4/5 · review avatars 1/1 (56px circle).
                  The lightbox is the only exception (object-contain, whole photo).
 
-   Cards         <Card>: radius 16px, padding 24px mobile / 32px desktop,
-                 thin gold border + one soft shadow. Used by pricing, reviews,
-                 FAQ and the enquiry form.
+   Cards         <Card>: radius 16px, padding 24px mobile / 32px desktop, no
+                 shadow. A thin gold border only where it groups content
+                 (prices, enquiry form). The FAQ is a plain list with lines.
 
    Type          text-h1 2.5-4.5rem. The script name is x1.3 (Great Vibes draws
                  small), capped so it always fits on one line: 14.5vw on
@@ -68,8 +71,6 @@
   --font-heading: "Cormorant Garamond", "Cormorant", Garamond, "Palatino Linotype", Georgia, "Times New Roman", serif;
   --font-body: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-script: "Great Vibes", "Brush Script MT", "Segoe Script", cursive;
-
-  --animate-marquee: marquee 70s linear infinite;
 
   /* Widths: max-w-site, max-w-narrow */
   --container-site: 75rem; /* 1200px */
@@ -192,24 +193,30 @@
    Things Tailwind can't do cleanly
    ========================================================================== */
 
-/* Auto-scrolling photo wall (the list is duplicated, so -50% loops seamlessly) */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
+/* Happy customers photo row (full width, never moves by itself).
+   The first and last photo line up with the page content (the 1200px container + gutter).
+   Touch screens: swipe, no scrollbar. Mouse: a thin scrollbar to drag. */
+.photo-row {
+  --row-pad: max(var(--gutter), calc((100vw - 75rem) / 2 + var(--gutter)));
+  scroll-padding-inline: var(--row-pad);
+}
+.photo-row-track {
+  padding-inline: var(--row-pad);
+}
+@media (hover: none), (pointer: coarse) {
+  .photo-row {
+    scrollbar-width: none;
   }
-  to {
-    transform: translateX(-50%);
+  .photo-row::-webkit-scrollbar {
+    display: none;
   }
 }
-
-.marquee-paused .animate-marquee {
-  animation-play-state: paused;
-}
-
-/* Very faint paisley pattern (same motif as the dividers) */
-.bg-paisley {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23C9A227' stroke-width='1.2' stroke-linecap='round' opacity='0.22'%3E%3Cpath d='M38 92c-16 0-24-15-17-28 6-11 22-13 30-24 3 11 11 17 11 31 0 12-10 21-24 21z'/%3E%3Cpath d='M39 82c-8 0-12-8-8-14 3-5 11-7 15-12 1 6 5 9 5 15 0 6-5 11-12 11z'/%3E%3Cpath d='M51 40c2-6 7-9 12-8'/%3E%3Ccircle cx='90' cy='30' r='2'/%3E%3Ccircle cx='96' cy='96' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 120px 120px;
+@media (hover: hover) and (pointer: fine) {
+  .photo-row {
+    padding-bottom: 0.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(59 42 37 / 0.35) transparent;
+  }
 }
 
 /* Hide the scrollbar on horizontal carousels (still scrollable by touch, mouse and keys) */
@@ -218,11 +225,6 @@
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-/* Scroll-snap tweak: let snapped cards respect the container's side padding */
-.snap-padding {
-  scroll-padding-inline: var(--gutter);
 }
 
 /* Hero height: fills the first screen under the navbar on phones, 85% of the

@@ -3,7 +3,6 @@ import { contact, site } from '../config.js'
 import { cx, instagramUrl, telLink, whatsappLink } from '../lib.js'
 import Button from './ui/Button.jsx'
 import Card from './ui/Card.jsx'
-import FadeIn from './ui/FadeIn.jsx'
 import { InstagramIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from './ui/Icons.jsx'
 import Section from './ui/Section.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
@@ -157,13 +156,13 @@ export default function Contact() {
 
   return (
     <Section id="contact" tone="ivory" aria-labelledby="contact-title" data-hide-fab>
-      <SectionHeading id="contact-title" eyebrow={contact.eyebrow} title={contact.title} intro={contact.line} />
+      <SectionHeading id="contact-title" title={contact.title} intro={contact.line} />
 
       {/* One column on phones, in this order: buttons, form, contact details, advance note.
           Desktop: buttons, details and note on the left; the form on the right. */}
       <div className="grid gap-6 lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_auto_1fr] lg:gap-x-12 lg:gap-y-6">
         {/* Direct contact buttons */}
-        <FadeIn className="flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-start-1">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-start-1">
           <Button href={whatsappLink()} size="lg" className="w-full">
             <WhatsAppIcon className="size-6" />
             Chat on WhatsApp
@@ -173,11 +172,11 @@ export default function Contact() {
             Call Now
             <span className="sr-only">: {site.phoneDisplay}</span>
           </Button>
-        </FadeIn>
+        </div>
 
         {/* Enquiry form (opens WhatsApp, sends nothing anywhere else) */}
-        <FadeIn className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-          <Card as="div" tone="blush">
+        <div className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
+          <Card as="div" tone="blush" bordered>
             <h3 className="text-h3">Send an Enquiry</h3>
             <p className="mt-2 mb-5 text-base md:mb-6">Fill this in and WhatsApp will open with your details ready to send to me.</p>
 
@@ -294,14 +293,14 @@ export default function Contact() {
               </div>
             </form>
           </Card>
-        </FadeIn>
+        </div>
 
         {/* Contact details: one compact block */}
-        <FadeIn className="min-w-0 lg:col-start-1 lg:row-start-2">
-          <ul className="divide-y divide-gold/30 rounded-2xl border border-gold/40 px-4 text-base">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+          <ul className="divide-y divide-gold/40 text-base">
             <li className="flex min-h-12 items-center gap-3">
               <PhoneIcon className="size-5 shrink-0 text-maroon" />
-              <a href={telLink} className="inline-flex min-h-11 items-center underline decoration-gold underline-offset-4 hover:text-maroon">
+              <a href={telLink} className="inline-flex min-h-12 items-center underline decoration-gold underline-offset-4 hover:text-maroon">
                 {site.phoneDisplay}
               </a>
             </li>
@@ -311,7 +310,7 @@ export default function Contact() {
                 href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 min-w-0 items-center underline decoration-gold underline-offset-4 hover:text-maroon"
+                className="inline-flex min-h-12 min-w-0 items-center underline decoration-gold underline-offset-4 hover:text-maroon"
               >
                 <span className="truncate">@{site.instagramHandle}</span>
                 <span className="sr-only"> on Instagram (opens in a new tab)</span>
@@ -322,13 +321,11 @@ export default function Contact() {
               <span>Serving {site.serviceArea}, at your home or venue</span>
             </li>
           </ul>
-          <p className="mt-2 px-1 text-base">{site.bookingNote}</p>
-        </FadeIn>
+          <p className="mt-2 text-base">{site.bookingNote}</p>
+        </div>
 
-        {/* Advance booking note (under the form on phones) */}
-        <FadeIn className="min-w-0 lg:col-start-1 lg:row-start-3">
-          <p className="rounded-2xl border-l-4 border-gold bg-blush px-5 py-4 text-base">{contact.advanceNote}</p>
-        </FadeIn>
+        {/* Advance booking note (under the form on phones): normal text */}
+        <p className="min-w-0 text-base lg:col-start-1 lg:row-start-3">{contact.advanceNote}</p>
       </div>
     </Section>
   )

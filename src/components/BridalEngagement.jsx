@@ -15,7 +15,7 @@ export default function BridalEngagement() {
   return (
     <section id={mehndiTypes.id} aria-labelledby={titleId} className={anchorOffset}>
       <Section as="div" tone="blush">
-        <SectionHeading id={titleId} eyebrow={mehndiTypes.eyebrow} title={mehndiTypes.title} intro={mehndiTypes.intro} />
+        <SectionHeading id={titleId} title={mehndiTypes.title} intro={mehndiTypes.intro} />
         <MehndiTypes />
       </Section>
 

@@ -2,11 +2,8 @@ import { pricing } from '../config.js'
 import { cx, formatRupees, priceBookingMessage, whatsappLink } from '../lib.js'
 import { shownTypeSlugs } from '../mehndiTypes.js'
 import { typeCardId } from './MehndiTypes.jsx'
-import Badge from './ui/Badge.jsx'
 import Button from './ui/Button.jsx'
 import Card from './ui/Card.jsx'
-import FadeIn from './ui/FadeIn.jsx'
-import { StarIcon } from './ui/Icons.jsx'
 import Section from './ui/Section.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
 
@@ -47,27 +44,24 @@ export default function Pricing() {
   return (
     // data-hide-fab: the floating WhatsApp button stays away (this section has its own Book buttons)
     <Section id="pricing" tone="blush" aria-labelledby="pricing-title" data-hide-fab>
-      <SectionHeading id="pricing-title" eyebrow={pricing.eyebrow} title={pricing.title} intro={pricing.intro} />
+      <SectionHeading id="pricing-title" title={pricing.title} intro={pricing.intro} />
 
       {/* Big cards: stacked on phones, side by side from tablet. Equal height; the button sits at the bottom. */}
       {featured.length > 0 && (
-        <ul className="mx-auto grid max-w-4xl items-stretch gap-6 pt-2 md:grid-cols-2 lg:gap-8">
-          {featured.map((design, index) => (
-            <FadeIn as="li" key={design.slug} delay={(index % 2) * 80} className="flex min-w-0">
+        <ul className="grid max-w-4xl items-stretch gap-6 md:grid-cols-2 lg:gap-8">
+          {featured.map((design) => (
+            <li key={design.slug} className="flex min-w-0">
               <Card
                 as="article"
+                bordered
                 featured={Boolean(design.badge)}
                 aria-labelledby={`price-${design.slug}`}
-                className="relative flex w-full flex-col"
+                className="flex w-full flex-col"
               >
-                {design.badge && (
-                  <Badge className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                    <StarIcon className="size-4" />
-                    {design.badge}
-                  </Badge>
-                )}
+                {/* "Most popular": plain green text above the name */}
+                {design.badge && <p className="mb-1 text-sm text-leaf">{design.badge}</p>}
 
-                <h3 id={`price-${design.slug}`} className="pt-1 text-h3 md:pt-2">
+                <h3 id={`price-${design.slug}`} className="text-h3">
                   {design.name}
                 </h3>
                 <SeeDesignsLink design={design} className="self-start" />
@@ -85,7 +79,7 @@ export default function Pricing() {
                   Book This<span className="sr-only">: {design.name}, on WhatsApp (opens in a new tab)</span>
                 </Button>
               </Card>
-            </FadeIn>
+            </li>
           ))}
         </ul>
       )}
@@ -95,11 +89,11 @@ export default function Pricing() {
           shown once above the list, no description or "See designs" (the photos are just above).
           From tablet: two columns with the description, per-row prefix and "See designs" link. */}
       {others.length > 0 && (
-        <FadeIn className="mx-auto mt-8 max-w-4xl md:mt-16">
-          <h3 id="more-designs-title" className="mb-3 text-center text-h3 md:mb-8">
+        <div className="mt-8 max-w-4xl md:mt-16">
+          <h3 id="more-designs-title" className="mb-3 text-h3 md:mb-8">
             {pricing.moreTitle}
           </h3>
-          <Card as="div" padded={false} className="px-4 py-1 md:px-6 md:py-2 lg:px-8 lg:py-4">
+          <Card as="div" bordered padded={false} className="px-4 py-1 md:px-6 md:py-2 lg:px-8 lg:py-4">
             {/* "Starting from" once, lined up above the price column (the Book buttons are 72px + 12px gap) */}
             {prefix && <p className="pt-2 pr-[5.25rem] text-right text-sm text-cocoa/80 md:hidden">{prefix}</p>}
             <ul aria-labelledby="more-designs-title" className="grid md:grid-cols-2 md:gap-x-12">
@@ -139,10 +133,10 @@ export default function Pricing() {
               ))}
             </ul>
           </Card>
-        </FadeIn>
+        </div>
       )}
 
-      <p className="mx-auto mt-6 max-w-narrow text-center text-base md:mt-12">{pricing.note}</p>
+      <p className="mt-6 max-w-narrow text-base md:mt-12">{pricing.note}</p>
     </Section>
   )
 }

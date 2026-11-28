@@ -89,7 +89,7 @@ export default function FloatingWhatsApp() {
       style={{ width: SIZE, height: SIZE }}
       className={cx(
         // .fab (index.css): 16px from the edges + iPhone safe area; hidden while the lightbox or mobile menu is open.
-        'fab fixed z-30 inline-flex items-center justify-center rounded-full border-2 border-gold bg-maroon text-ivory',
+        'fab fixed z-30 inline-flex items-center justify-center rounded-full bg-maroon text-ivory',
         'shadow-[0_10px_25px_-8px_rgb(59_42_37/0.6)] transition duration-300 hover:bg-gold hover:text-maroon-deep',
         'motion-reduce:transition-none',
         // Opacity only (no movement), so its position check always measures the real spot.

@@ -90,34 +90,3 @@ export const PlusIcon = ({ className }) => (
   </Svg>
 )
 
-export const PauseIcon = ({ className }) => (
-  <Svg className={className} fill="currentColor">
-    <rect x="6" y="5" width="4" height="14" rx="1" />
-    <rect x="14" y="5" width="4" height="14" rx="1" />
-  </Svg>
-)
-
-export const PlayIcon = ({ className }) => (
-  <Svg className={className} fill="currentColor">
-    <path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z" />
-  </Svg>
-)
-
-export const HeartIcon = ({ className }) => (
-  <Svg className={className}>
-    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
-  </Svg>
-)
-
-export const SparkleIcon = ({ className }) => (
-  <Svg className={className}>
-    <path d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9L12 3z" />
-    <path d="M19 17v4M17 19h4" />
-  </Svg>
-)
-
-export const HomeIcon = ({ className }) => (
-  <Svg className={className}>
-    <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />
-  </Svg>
-)
