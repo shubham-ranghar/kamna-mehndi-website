@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- All {{...}} values below are filled in from src/config.js when the site is built. -->
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="canonical" href="{{url}}" />
+    <meta name="theme-color" content="{{themeColor}}" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph (WhatsApp, Facebook, Instagram link previews) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{siteName}}" />
+    <meta property="og:locale" content="{{locale}}" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:image" content="{{ogImage}}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ogImageAlt}}" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{title}}" />
+    <meta name="twitter:description" content="{{description}}" />
+    <meta name="twitter:image" content="{{ogImage}}" />
+    <meta name="twitter:image:alt" content="{{ogImageAlt}}" />
+
+    <!-- Start loading the top photo straight away (same sizes the page will pick) -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="{{heroImage}}"
+      imagesrcset="{{heroSrcset}}"
+      imagesizes="{{heroSizes}}"
+      fetchpriority="high"
+    />
+
+    <!-- Google Fonts (only the weights used) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Great+Vibes&family=Poppins:wght@300;400&display=swap"
+    />
+  </head>
+  <body>
+    <noscript>
+      <p style="padding:1rem;text-align:center">
+        Please turn on JavaScript to see the full website. For bookings, message me on WhatsApp.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   LAYOUT RULES (use these everywhere - no one-off values)
+   --------------------------------------------------------------------------
+   Breakpoints   mobile < 768px (md) <= tablet < 1024px (lg) <= desktop
+
+   Container     <Container>: max-w-site (1200px), centred, side padding
+                 = --gutter: 16px mobile, 24px tablet, 32px desktop.
+                 Narrow text blocks (intros, About text, FAQ): max-w-narrow
+                 (720px), centred. Paragraphs stay under ~70 characters.
+                 Full-bleed backgrounds (hero, footer, bands) are fine, but
+                 their content always sits inside a <Container>.
+
+   Sections      <Section>: py 48px mobile / 96px tablet / 112px desktop.
+                 Backgrounds alternate: hero blush, About ivory, Gallery blush,
+                 Reviews ivory, Pricing blush, Customers ivory, FAQ blush,
+                 Contact ivory, footer maroon.
+                 Heading block (<SectionHeading>): label, 12px, H2, 16px, gold
+                 divider, 16px, intro, then 24px (48px from tablet) to content.
+                 Every section and anchor target has scroll-margin-top = --nav-h.
+
+   Spacing       Only 4, 8, 12, 16, 24, 32, 48, 64, 96 px
+                 (Tailwind 1, 2, 3, 4, 6, 8, 12, 16, 24) + 112px (28) for
+                 desktop section padding.
+
+   Navbar        --nav-h: 64px mobile, 72px desktop.
+   Hero          min-height 100svh - navbar on mobile; min(85svh, 900px) from
+                 tablet. A min-height (never a fixed or max height), so content
+                 such as the trust strip can never be cut off on short screens.
+                 Phones: photo max 38svh tall, so the name and the main button
+                 fit on the first screen (button fully visible at 390x844).
+
+   Images        Every <img> has width/height attributes, sits in a fixed
+                 aspect-ratio box with object-cover:
+                   hero 4/5 · mehndi type tiles 1/1 · About portrait 4/5 ·
+                   customer photo wall 4/5 · review avatars 1/1 (56px circle).
+                 The lightbox is the only exception (object-contain, whole photo).
+
+   Cards         <Card>: radius 16px, padding 24px mobile / 32px desktop,
+                 thin gold border + one soft shadow. Used by pricing, reviews,
+                 FAQ and the enquiry form.
+
+   Type          text-h1 2.5-4.5rem. The script name is x1.3 (Great Vibes draws
+                 small), capped so it always fits on one line: 14.5vw on
+                 phones, plain text-h1 on tablet, 7.5vw on desktop.
+                 text-h2 1.875-3rem, text-h3 1.5-1.875rem, text-base
+                 1-1.125rem. All fluid with clamp().
+   Controls      Buttons and form fields >= 48px tall (small list buttons >= 44px);
+                 main buttons full width on mobile. Text: body and buttons
+                 >= 16px; small labels, captions and hints 14px; nothing smaller.
+   ========================================================================== */
+
+/* ==========================================================================
+   Theme tokens: "Henna & Gold"
+   Use them as Tailwind classes, e.g. bg-maroon, text-cocoa, border-gold,
+   font-heading, font-script. Change a colour here and it changes everywhere.
+   ========================================================================== */
+@theme {
+  --color-maroon: #7a2e2e; /* headings, buttons, footer */
+  --color-maroon-deep: #5c1f1f; /* text on gold (5.2:1 contrast) */
+  --color-gold: #c9a227; /* icons, thin borders, dividers, highlights */
+  --color-ivory: #fbf6ee; /* main background */
+  --color-blush: #f3e3dc; /* alternate sections, cards */
+  --color-leaf: #5e6b3c; /* small accents: badges, tags */
+  --color-cocoa: #3b2a25; /* body text */
+
+  --font-heading: "Cormorant Garamond", "Cormorant", Garamond, "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --font-body: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-script: "Great Vibes", "Brush Script MT", "Segoe Script", cursive;
+
+  --animate-marquee: marquee 70s linear infinite;
+
+  /* Widths: max-w-site, max-w-narrow */
+  --container-site: 75rem; /* 1200px */
+  --container-narrow: 45rem; /* 720px */
+
+  /* Fluid type: text-h1, text-h2, text-h3, text-base */
+  --text-h1: clamp(2.5rem, 1.5rem + 5vw, 4.5rem);
+  --text-h1--line-height: 1.1;
+  /* x1.3 for Great Vibes, capped at 14.5vw so "Kamna Ranghar" stays on one line on a 320px phone */
+  --text-h1-script: min(calc(var(--text-h1) * 1.3), 14.5vw);
+  --text-h1-script--line-height: 1.1;
+  /* Desktop split layout: capped at 7.5vw so the name fits the text column at 1024px */
+  --text-h1-script-wide: min(calc(var(--text-h1) * 1.3), 7.5vw);
+  --text-h1-script-wide--line-height: 1.1;
+  --text-h2: clamp(1.875rem, 1.4rem + 2.4vw, 3rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.5rem, 1.35rem + 0.75vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-base--line-height: 1.7;
+}
+
+/* ==========================================================================
+   Base styles
+   ========================================================================== */
+@layer base {
+  /* Layout variables: navbar height and container side padding */
+  :root {
+    --nav-h: 4rem; /* 64px */
+    --gutter: 1rem; /* 16px */
+  }
+  @media (width >= 48rem) {
+    :root {
+      --gutter: 1.5rem; /* 24px */
+    }
+  }
+  @media (width >= 64rem) {
+    :root {
+      --nav-h: 4.5rem; /* 72px */
+      --gutter: 2rem; /* 32px */
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-cocoa);
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: var(--text-base);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Safety net only: real overflow causes are fixed in the components */
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  img,
+  picture,
+  svg,
+  video {
+    max-width: 100%;
+  }
+  img,
+  video {
+    height: auto;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--color-maroon);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  /* Clear, high-contrast focus ring for keyboard users */
+  :focus-visible {
+    outline: 3px solid var(--color-maroon);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-ivory);
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-maroon-deep);
+  }
+
+  /* Lightbox backdrop */
+  dialog::backdrop {
+    background: rgb(59 42 37 / 0.96);
+  }
+}
+
+/* ==========================================================================
+   Things Tailwind can't do cleanly
+   ========================================================================== */
+
+/* Auto-scrolling photo wall (the list is duplicated, so -50% loops seamlessly) */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-paused .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Very faint paisley pattern (same motif as the dividers) */
+.bg-paisley {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23C9A227' stroke-width='1.2' stroke-linecap='round' opacity='0.22'%3E%3Cpath d='M38 92c-16 0-24-15-17-28 6-11 22-13 30-24 3 11 11 17 11 31 0 12-10 21-24 21z'/%3E%3Cpath d='M39 82c-8 0-12-8-8-14 3-5 11-7 15-12 1 6 5 9 5 15 0 6-5 11-12 11z'/%3E%3Cpath d='M51 40c2-6 7-9 12-8'/%3E%3Ccircle cx='90' cy='30' r='2'/%3E%3Ccircle cx='96' cy='96' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+/* Hide the scrollbar on horizontal carousels (still scrollable by touch, mouse and keys) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scroll-snap tweak: let snapped cards respect the container's side padding */
+.snap-padding {
+  scroll-padding-inline: var(--gutter);
+}
+
+/* Hero height: fills the first screen under the navbar on phones, 85% of the
+   screen (never taller than 900px) from tablet up. svh = the "small" viewport
+   height, so it doesn't jump when the mobile browser bar shows or hides.
+   The vh lines are a fallback for older browsers. */
+.hero-height {
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+}
+@media (width >= 48rem) {
+  .hero-height {
+    min-height: min(85vh, 900px);
+    min-height: min(85svh, 900px);
+  }
+}
+
+/* Hero photo width. Phones: 30.4svh wide = 38svh tall (4:5), never wider than the
+   column, so the name and the main button fit on the first screen. From tablet:
+   the full photo column. */
+.hero-photo {
+  width: min(100%, 30.4vh);
+  width: min(100%, 30.4svh);
+}
+@media (width >= 48rem) {
+  .hero-photo {
+    width: 100%;
+  }
+}
+
+/* Floating WhatsApp button: 16px from the edges, clear of the iPhone home bar,
+   and hidden while the photo viewer or the mobile menu is open. */
+.fab {
+  right: calc(1rem + env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+:root[data-lightbox-open] .fab,
+:root[data-menu-open] .fab {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
