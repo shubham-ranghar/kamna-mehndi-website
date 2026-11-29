@@ -1,12 +1,14 @@
-import { useRef, useState } from 'react'
 import { testimonials } from '../config.js'
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js'
-import { cx } from '../lib.js'
+import { useCarousel } from '../hooks/useCarousel.js'
+import { bandTone, cardToneOn } from '../lib.js'
 import Badge from './ui/Badge.jsx'
 import Card from './ui/Card.jsx'
-import { ChevronLeftIcon, ChevronRightIcon, StarIcon } from './ui/Icons.jsx'
+import CarouselControls from './ui/CarouselControls.jsx'
+import { StarIcon } from './ui/Icons.jsx'
 import Section from './ui/Section.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
+
+const tone = bandTone('reviews')
 
 function Stars({ rating = 5 }) {
   return (
@@ -19,56 +21,23 @@ function Stars({ rating = 5 }) {
 }
 
 /**
- * Bridal reviews row. Sits inside the Bridal & Engagement section, as its own ivory band
+ * Bridal reviews row. Sits inside the Bridal & Engagement section, as its own band
  * directly under the mehndi types (the menu's "Reviews" link jumps here).
  * Only on the page when showReviews is true in config.js.
  * Phones: about 12% of the next card peeks in, plus dots and a "1 / 4" counter, so it is
  * clear there is more to swipe. It never moves by itself: swipe, scroll or use the arrows.
  */
 export default function Testimonials() {
-  const trackRef = useRef(null)
-  const reducedMotion = usePrefersReducedMotion()
-  const [active, setActive] = useState(0)
-
   const items = testimonials.items
-
-  /** Distance between the start of one card and the next. */
-  const cardStep = () => {
-    const track = trackRef.current
-    return track && track.children.length > 1 ? track.children[1].offsetLeft - track.children[0].offsetLeft : 1
-  }
-
-  /** Move one card forward/back; loops around at the ends. */
-  const step = (direction) => {
-    const track = trackRef.current
-    if (!track || track.children.length < 2) return
-    const maxScroll = track.scrollWidth - track.clientWidth
-    let target = track.scrollLeft + direction * cardStep()
-    if (direction > 0 && track.scrollLeft >= maxScroll - 4) target = 0
-    if (direction < 0 && track.scrollLeft <= 4) target = maxScroll
-    track.scrollTo({ left: target, behavior: reducedMotion ? 'auto' : 'smooth' })
-  }
-
-  // Which card is showing: drives the dots and the "1 / 4" counter.
-  const onScroll = () => {
-    const track = trackRef.current
-    if (!track) return
-    const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4
-    setActive(atEnd ? items.length - 1 : Math.round(track.scrollLeft / cardStep()))
-  }
-
-  // Plain 48px icon buttons, no circle around the arrow
-  const arrowButton =
-    'inline-flex size-12 shrink-0 items-center justify-center rounded-lg text-maroon ' +
-    'transition-colors hover:bg-blush motion-reduce:transition-none'
+  const { scrollerRef, active, step, onScroll } = useCarousel(items.length)
 
   return (
-    <Section as="div" id="reviews" tone="ivory">
+    <Section as="div" id="reviews" tone={tone}>
       <SectionHeading id="reviews-title" level={3} title={testimonials.title} />
 
       <div>
         <div
-          ref={trackRef}
+          ref={scrollerRef}
           role="region"
           aria-roledescription="carousel"
           aria-label="Bridal reviews, scroll sideways for more"
@@ -79,8 +48,9 @@ export default function Testimonials() {
           {items.map((item, index) => (
             <Card
               as="figure"
-              tone="blush"
+              tone={cardToneOn(tone)}
               key={item.name + index}
+              data-slide
               role="group"
               aria-roledescription="slide"
               aria-label={`Review ${index + 1} of ${items.length}`}
@@ -119,29 +89,7 @@ export default function Testimonials() {
         </div>
 
         {/* Controls: previous, dots + "1 / 4", next */}
-        <div className="mt-3 flex items-center gap-4">
-          <button type="button" className={arrowButton} onClick={() => step(-1)} aria-label="Previous review">
-            <ChevronLeftIcon className="size-6" />
-          </button>
-
-          <div className="flex min-w-24 flex-col items-center gap-1.5" aria-hidden="true">
-            <span className="flex gap-2">
-              {items.map((item, index) => (
-                <span
-                  key={item.name + index}
-                  className={cx('size-2 rounded-full', index === active ? 'bg-maroon' : 'bg-gold/50')}
-                />
-              ))}
-            </span>
-            <span className="text-sm text-cocoa tabular-nums">
-              {active + 1} / {items.length}
-            </span>
-          </div>
-
-          <button type="button" className={arrowButton} onClick={() => step(1)} aria-label="Next review">
-            <ChevronRightIcon className="size-6" />
-          </button>
-        </div>
+        <CarouselControls count={items.length} active={active} onStep={step} itemName="review" band={tone} className="mt-3" />
       </div>
     </Section>
   )

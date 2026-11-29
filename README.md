@@ -93,7 +93,7 @@ All photos live in **`public/images/`**, in these folders:
 | Folder | Used for |
 | --- | --- |
 | `hero` | Kamna's photo at the top (`kamna-hero.jpg` plus two WebP sizes; portrait 4:5) and the WhatsApp preview picture `kamna-og.jpg` |
-| `about` | Optional second photo of Kamna for the About section (portrait 4:5). Until you add one, About reuses the top photo |
+| `about` | Optional photo for the About section (portrait 4:5). Until you add one, About shows the Indian Traditional photo (`src/assets/types/real/indian-traditional.webp`). Change it in `config.js` section 6 (`aboutImage`) |
 | `customers` | Moving photo wall of happy customers (13 real photos, portrait 4:5, 640 × 800 WebP, named by what they show, e.g. `bridal-feet-elephant.webp`). Add one by saving it here and copying a line in `config.js` section 10 |
 | `testimonials` | Small round photos next to each review (square, about 200 × 200 px) |
 
@@ -144,7 +144,7 @@ delete the matching file from `src/assets/types/stock/` and its row in `CREDITS.
 - [x] Indian Traditional: `src/assets/types/real/indian-traditional.webp` (done: Kamna's own photo is in place)
 - [x] Rajasthani: `src/assets/types/real/rajasthani.webp` (done: Kamna's own photo is in place)
 - [x] Arabic: `src/assets/types/real/arabic.webp` (done: Kamna's own photo is in place)
-- [ ] Mandala: `src/assets/types/real/mandala.webp`. The old stock photo had no confirmed licence and was removed, so the Mandala card is **hidden** for now. After saving Kamna's photo, change `show: false` to `show: true` on the Mandala line in `config.js` section 7 (its price in Pricing is always shown)
+- [x] Mandala: `src/assets/types/real/mandala.webp` (done: Kamna's own photo is in place)
 - [x] Modern Contemporary: `src/assets/types/real/modern-contemporary.webp` (done: Kamna's own photo is in place)
 - [x] Minimal & Simple: `src/assets/types/real/minimal-simple.webp` (done: Kamna's own photo is in place)
 

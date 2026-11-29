@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from 'react'
 import { contact, site } from '../config.js'
-import { cx, instagramUrl, telLink, whatsappLink } from '../lib.js'
+import { bandTone, cardToneOn, cx, instagramUrl, telLink, whatsappLink } from '../lib.js'
 import Button from './ui/Button.jsx'
 import Card from './ui/Card.jsx'
 import { InstagramIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from './ui/Icons.jsx'
@@ -95,6 +95,9 @@ function Field({ label, name, error, optional, hint, children }) {
       {children({
         id,
         name,
+        // Announced as "required" by screen readers. The form has noValidate, so the browser's own
+        // popups stay off and the messages below are used instead.
+        required: !optional,
         'aria-invalid': error ? true : undefined,
         'aria-describedby': describedBy,
         // cocoa/60 border: about 3.6:1 against the form background (WCAG asks 3:1 for field edges)
@@ -138,14 +141,16 @@ function ChoiceGroup({ legend, name, options, value, onChange, error }) {
               value={option}
               checked={value === option}
               onChange={onChange}
+              required
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? errorId : undefined}
               className="peer sr-only"
             />
             <span
               className={cx(
-                // 8px radius like the site buttons; same padding as the text fields, so the same height (48px or more).
-                'flex min-h-12 items-center justify-center rounded-lg border bg-ivory px-4 py-3 text-base whitespace-nowrap text-cocoa',
+                // 8px radius like the site buttons; same height as the text fields (48px or more).
+                // 12px side padding (fields have 16px) so three options fit one row on a 390px phone.
+                'flex min-h-12 items-center justify-center rounded-lg border bg-ivory px-3 py-3 text-base whitespace-nowrap text-cocoa',
                 'transition-colors duration-200 hover:border-maroon motion-reduce:transition-none',
                 error ? 'border-maroon' : 'border-cocoa/60',
                 'peer-checked:border-maroon peer-checked:bg-maroon peer-checked:text-ivory',
@@ -175,6 +180,8 @@ function focusField(form, name) {
 }
 
 /* ---------- section ---------- */
+
+const tone = bandTone('contact')
 
 export default function Contact() {
   const [values, setValues] = useState(initialValues)
@@ -215,33 +222,69 @@ export default function Contact() {
   const today = todayString()
 
   return (
-    <Section id="contact" tone="ivory" aria-labelledby="contact-title" data-hide-fab>
+    <Section id="contact" tone={tone} aria-labelledby="contact-title" data-hide-fab>
       <SectionHeading id="contact-title" title={contact.title} intro={contact.line} />
 
-      {/* One column on phones, in this order: buttons, form, contact details, advance note.
-          Desktop: buttons, details and note on the left; the form on the right. */}
-      <div className="grid gap-6 lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_auto_1fr] lg:gap-x-12 lg:gap-y-6">
-        {/* Direct contact buttons */}
-        <div className="flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-start-1">
-          <Button href={whatsappLink()} size="lg" className="w-full">
-            <WhatsAppIcon className="size-6" />
-            Chat on WhatsApp
-          </Button>
-          <Button href={telLink} variant="outline" size="lg" className="w-full">
-            <PhoneIcon className="size-5" />
-            Call Now
-            <span className="sr-only">: {site.phoneDisplay}</span>
-          </Button>
+      {/* One column on phones, in this order: buttons, contact details, advance note, form
+          (the order on screen is also the keyboard and screen reader order).
+          Desktop: buttons, details and note on the left, staying in view (sticky) while the
+          longer form on the right scrolls past. */}
+      <div className="grid gap-6 lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-x-12">
+        <div className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)]">
+          {/* Direct contact buttons */}
+          <div className="flex flex-col gap-3">
+            <Button href={whatsappLink()} size="lg" className="w-full">
+              <WhatsAppIcon className="size-6" />
+              Chat on WhatsApp
+            </Button>
+            <Button href={telLink} variant="outline" size="lg" className="w-full">
+              <PhoneIcon className="size-5" />
+              Call Now
+              <span className="sr-only">: {site.phoneDisplay}</span>
+            </Button>
+          </div>
+
+          {/* Contact details: one compact block */}
+          <div>
+            <ul className="divide-y divide-gold/40 text-base">
+              <li className="flex min-h-12 items-center gap-3">
+                <PhoneIcon className="size-5 shrink-0 text-maroon" />
+                <a href={telLink} className="inline-flex min-h-12 items-center underline decoration-gold underline-offset-4 hover:text-maroon">
+                  {site.phoneDisplay}
+                </a>
+              </li>
+              <li className="flex min-h-12 items-center gap-3">
+                <InstagramIcon className="size-5 shrink-0 text-maroon" />
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 min-w-0 items-center underline decoration-gold underline-offset-4 hover:text-maroon"
+                >
+                  <span className="truncate">@{site.instagramHandle}</span>
+                  <span className="sr-only"> on Instagram (opens in a new tab)</span>
+                </a>
+              </li>
+              <li className="flex min-h-12 items-center gap-3 py-2">
+                <MapPinIcon className="size-5 shrink-0 text-maroon" />
+                <span>Serving {site.serviceArea}, at your home or venue</span>
+              </li>
+            </ul>
+            <p className="mt-2 text-base">{site.bookingNote}</p>
+          </div>
+
+          {/* Advance booking note: normal text */}
+          <p className="text-base">{contact.advanceNote}</p>
         </div>
 
         {/* Enquiry form (opens WhatsApp, sends nothing anywhere else) */}
-        <div className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-          <Card as="div" tone="blush" bordered>
+        <div className="min-w-0">
+          <Card as="div" tone={cardToneOn(tone)} bordered>
             <h3 className="text-h3">Send an Enquiry</h3>
             <p className="mt-2 mb-5 text-base md:mb-6">Fill this in and WhatsApp will open with your details ready to send to me.</p>
 
             {/* 640px and wider: Name | Phone, then Event type across the full width (room for its buttons),
-                then Event date | Location. The order on screen is the tab order. */}
+                then Event date, then Location across the full width. The order on screen is the tab order. */}
             <form ref={formRef} noValidate onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2 md:gap-6">
               <Field label="Your name" name="name" error={errors.name}>
                 {(props) => (
@@ -279,14 +322,17 @@ export default function Contact() {
                 {(props) => <input {...props} type="date" min={today} value={values.date} onChange={update} />}
               </Field>
 
-              <ChoiceGroup
-                legend="Location"
-                name="location"
-                options={contact.locationOptions}
-                value={values.location}
-                onChange={update}
-                error={errors.location}
-              />
+              {/* Full width, so all its options stay on one row */}
+              <div className="sm:col-span-2">
+                <ChoiceGroup
+                  legend="Location"
+                  name="location"
+                  options={contact.locationOptions}
+                  value={values.location}
+                  onChange={update}
+                  error={errors.location}
+                />
+              </div>
 
               {/* Only shown when "Other" is chosen above */}
               {values.location === OTHER && (
@@ -344,38 +390,6 @@ export default function Contact() {
             </form>
           </Card>
         </div>
-
-        {/* Contact details: one compact block */}
-        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
-          <ul className="divide-y divide-gold/40 text-base">
-            <li className="flex min-h-12 items-center gap-3">
-              <PhoneIcon className="size-5 shrink-0 text-maroon" />
-              <a href={telLink} className="inline-flex min-h-12 items-center underline decoration-gold underline-offset-4 hover:text-maroon">
-                {site.phoneDisplay}
-              </a>
-            </li>
-            <li className="flex min-h-12 items-center gap-3">
-              <InstagramIcon className="size-5 shrink-0 text-maroon" />
-              <a
-                href={instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 min-w-0 items-center underline decoration-gold underline-offset-4 hover:text-maroon"
-              >
-                <span className="truncate">@{site.instagramHandle}</span>
-                <span className="sr-only"> on Instagram (opens in a new tab)</span>
-              </a>
-            </li>
-            <li className="flex min-h-12 items-center gap-3 py-2">
-              <MapPinIcon className="size-5 shrink-0 text-maroon" />
-              <span>Serving {site.serviceArea}, at your home or venue</span>
-            </li>
-          </ul>
-          <p className="mt-2 text-base">{site.bookingNote}</p>
-        </div>
-
-        {/* Advance booking note (under the form on phones): normal text */}
-        <p className="min-w-0 text-base lg:col-start-1 lg:row-start-3">{contact.advanceNote}</p>
       </div>
     </Section>
   )

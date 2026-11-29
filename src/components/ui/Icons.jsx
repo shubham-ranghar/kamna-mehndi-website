@@ -48,7 +48,21 @@ export const MapPinIcon = ({ className }) => (
   </Svg>
 )
 
-export const StarIcon = ({ className }) => (
+export const LeafIcon = ({ className }) => (
+  <Svg className={className}>
+    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+  </Svg>
+)
+
+export const SparkleIcon = ({ className }) => (
+  <Svg className={className}>
+    <path d="M12 3c.5 4.5 2.5 6.5 7 7-4.5.5-6.5 2.5-7 7-.5-4.5-2.5-6.5-7-7 4.5-.5 6.5-2.5 7-7Z" />
+    <path d="M19 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5Z" />
+  </Svg>
+)
+
+export const StarIcon =({ className }) => (
   <Svg className={className} fill="currentColor">
     <path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95L12 2.5z" />
   </Svg>

@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { site } from '../config.js'
+import { mehndiTypes, site } from '../config.js'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js'
 import { typeCards } from '../mehndiTypes.js'
-import { bookingMessage, cx, instagramUrl, whatsappLink } from '../lib.js'
+import { bandTone, bookingMessage, cx, instagramUrl, whatsappLink } from '../lib.js'
 import Lightbox from './Lightbox.jsx'
 import { InstagramIcon } from './ui/Icons.jsx'
 import { anchorOffset } from './ui/Section.jsx'
 
 const HIGHLIGHT_MS = 2000
+
+// The gold highlight ring's gap matches the band the cards sit on
+const ringOffset = bandTone(mehndiTypes.id) === 'blush' ? 'ring-offset-blush' : 'ring-offset-ivory'
 
 /** The id of a type's card, e.g. "type-arabic". Any link to "#type-arabic" scrolls here and highlights it. */
 export const typeCardId = (slug) => `type-${slug}`
@@ -92,7 +95,7 @@ export default function MehndiTypes() {
               className={cx(
                 'group flex w-full cursor-pointer flex-col rounded-2xl text-left',
                 'focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-maroon',
-                highlighted === type.slug && 'ring-4 ring-gold ring-offset-4 ring-offset-blush',
+                highlighted === type.slug && cx('ring-4 ring-gold ring-offset-4', ringOffset),
                 anchorOffset,
               )}
             >

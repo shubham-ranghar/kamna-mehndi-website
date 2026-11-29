@@ -1,7 +1,8 @@
 import { useId, useState } from 'react'
 import { faq } from '../config.js'
-import { cx } from '../lib.js'
-import { PlusIcon } from './ui/Icons.jsx'
+import { bandTone, cx, whatsappLink } from '../lib.js'
+import Button from './ui/Button.jsx'
+import { PlusIcon, WhatsAppIcon } from './ui/Icons.jsx'
 import Section from './ui/Section.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
 
@@ -57,19 +58,35 @@ export default function Faq() {
   const [openIndex, setOpenIndex] = useState(0)
 
   return (
-    <Section id="faq" tone="blush" aria-labelledby="faq-title">
-      <SectionHeading id="faq-title" title={faq.title} />
-      {/* Plain list: a thin line between questions */}
-      <ul className="max-w-narrow divide-y divide-gold/50 border-y border-gold/50">
-        {faq.items.map((item, index) => (
-          <FaqItem
-            key={item.question}
-            item={item}
-            open={openIndex === index}
-            onToggle={() => setOpenIndex(openIndex === index ? null : index)}
-          />
-        ))}
-      </ul>
+    <Section id="faq" tone={bandTone('faq')} aria-labelledby="faq-title">
+      {/* Phones and tablets: heading, questions, then "Still have a question?".
+          Desktop: heading and "Still have a question?" on the left, questions on the right (5fr | 7fr). */}
+      <div className="grid lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_1fr] lg:gap-x-16">
+        <SectionHeading id="faq-title" title={faq.title} className="lg:mb-0" />
+
+        {/* Plain list: a thin line between questions */}
+        <ul className="max-w-narrow divide-y divide-gold/50 border-y border-gold/50 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none">
+          {faq.items.map((item, index) => (
+            <FaqItem
+              key={item.question}
+              item={item}
+              open={openIndex === index}
+              onToggle={() => setOpenIndex(openIndex === index ? null : index)}
+            />
+          ))}
+        </ul>
+
+        {faq.askButton && (
+          <div className="mt-6 md:mt-12 lg:mt-8">
+            {faq.askLine && <p className="font-heading text-h3 text-maroon">{faq.askLine}</p>}
+            <Button href={whatsappLink()} variant="outline" className="mt-3 w-full sm:w-auto md:mt-4">
+              <WhatsAppIcon className="size-5" />
+              {faq.askButton}
+              <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
+            </Button>
+          </div>
+        )}
+      </div>
     </Section>
   )
 }

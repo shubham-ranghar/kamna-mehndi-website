@@ -18,7 +18,7 @@ attribution. They do not allow selling the photos unaltered on their own.
 | Indian Traditional | none: uses Kamna's own photo `src/assets/types/real/indian-traditional.webp` | none | none | none | none | none |
 | Rajasthani | none: uses Kamna's own photo `src/assets/types/real/rajasthani.webp` | none | none | none | none | none |
 | Arabic | none: uses Kamna's own photo `src/assets/types/real/arabic.webp` | none | none | none | none | none |
-| Mandala | none: the old stock photo (source and licence unknown) was **removed**. The Mandala card is hidden (`show: false` in `config.js`) until Kamna's own photo `src/assets/types/real/mandala.webp` is added | none | none | none | none | none |
+| Mandala | none: uses Kamna's own photo `src/assets/types/real/mandala.webp` | none | none | none | none | none |
 | Modern Contemporary | none: uses Kamna's own photo `src/assets/types/real/modern-contemporary.webp` | none | none | none | none | none |
 | Minimal & Simple | none: uses Kamna's own photo `src/assets/types/real/minimal-simple.webp` | none | none | none | none | none |
 

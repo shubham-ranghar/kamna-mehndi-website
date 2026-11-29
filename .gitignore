@@ -25,3 +25,20 @@ dist-ssr
 
 # Mobile audit screenshots
 mobile-audit
+
+# Environment files (secrets), but keep an example file if one is added
+.env
+.env.*
+!.env.example
+
+# OS files (.DS_Store is above)
+Thumbs.db
+
+# Caches and test output
+.cache/
+.vite/
+.eslintcache
+coverage/
+
+# Claude Code personal settings
+.claude/settings.local.json

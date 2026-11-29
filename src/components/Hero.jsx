@@ -1,5 +1,5 @@
 import { hero, site } from '../config.js'
-import { heroSizes, heroSrcset, whatsappLink } from '../lib.js'
+import { bandTone, heroSizes, heroSrcset, whatsappLink } from '../lib.js'
 import Button from './ui/Button.jsx'
 import { WhatsAppIcon } from './ui/Icons.jsx'
 import Section from './ui/Section.jsx'
@@ -16,7 +16,7 @@ export default function Hero() {
     // padded={false}: the hero has its own spacing (it fills the first screen, see .hero-height in index.css)
     <Section
       id="home"
-      tone="blush"
+      tone={bandTone('home')}
       padded={false}
       aria-labelledby="hero-title"
       className="hero-height flex items-center"

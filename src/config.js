@@ -93,10 +93,10 @@ export const business = {
  * ------------------------------------------------------------------------ */
 export const navLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'Bridal & Engagement', href: '#bridal-engagement' },
+  { label: 'Designs', href: '#bridal-engagement' },
   { label: 'Prices', href: '#pricing' },
   { label: 'Reviews', href: '#reviews' },
-  { label: 'Book your date', href: '#contact' },
+  { label: 'FAQ', href: '#faq' },
 ]
 
 /* --------------------------------------------------------------------------
@@ -133,20 +133,32 @@ export const about = {
   paragraphs: [
     'Most of my bookings are brides, so bridal mehndi is the work I know best: hands and feet, front and back, with the fine detail a wedding needs.',
     'I use natural, organic henna. When you scrape it off, the stain is orange, and it turns deep brown over the next day or two.',
-    'I can put names, a wedding date or initials into your design. In my photos you can see a groom’s name written in Hindi and a wedding date on a bride’s hands.',
+    // [my photos](#bridal-engagement) = the words "my photos" become a link to the Designs
+    // section. Keep the square and round brackets exactly like this. Links can only point to a
+    // section on this page (# then the section id, e.g. #pricing or #happy-customers).
+    'I can put names, a wedding date or initials into your design. In [my photos](#bridal-engagement) you can see a groom’s name written in Hindi and a wedding date on a bride’s hands.',
   ],
-  // A short plain list under the text.
+  // A short list under the text, each line with a small gold icon in front of it.
+  // The icons go in this order: leaf, sparkle, map pin (any extra lines get a sparkle).
   highlights: ['Natural, organic henna', 'Bridal, engagement and guest mehndi', `At your home or venue in ${serviceAreaWords}`],
-  // ABOUT PHOTO (portrait, 4:5 shape).
-  // It is shown ONLY when it is a different photo from the one at the top of the page.
-  // Right now it is the same file as the hero photo, so the About section shows just the
-  // text and the 3 tags (seeing the same picture twice in a row looks like a mistake).
-  // To show an About photo: put a NEW photo in public/images/about/ and change src below.
+  // ABOUT PHOTO (portrait, shown in a 4:5 frame), under the "Namaste" heading on
+  // computers and under the text on phones.
+  // Right now it is the same file as the "Indian Traditional" photo in section 7, so if
+  // you replace that photo, the About photo changes too.
+  // src can be a photo in the "public" folder, e.g. '/images/about/my-photo.webp',
+  // or one in src/assets, written from "src/", e.g. 'src/assets/types/real/bridal.webp'.
+  // When you change it, also update alt (what the photo shows), width and height (its
+  // real size in pixels).
+  // position = which part stays in view when the photo is trimmed to fit the 4:5 frame:
+  // '50% 50%' is the middle, a bigger second number keeps more of the bottom.
+  // It must NOT be one of the hero photos at the top of the page: if it is, it is hidden.
+  // To show no photo at all, set src to ''.
   aboutImage: {
-    src: '/images/hero/kamna-hero.webp',
-    alt: 'Mehndi artist Kamna Ranghar smiling, in a blue suit with a white and gold dupatta',
-    width: 752,
-    height: 940,
+    src: 'src/assets/types/real/indian-traditional.webp',
+    alt: 'Both palms of a bride with Indian traditional bridal mehndi up to the elbows: palace domes, small wedding scenes, peacocks and lotus flowers on the fingers',
+    width: 1000,
+    height: 1333,
+    position: '50% 80%',
   },
 }
 
@@ -161,8 +173,8 @@ export const about = {
  *    (Portrait 4:5 photos look best, about 1000 px wide, under 200 KB.)
  *
  *    TYPES - shown in this order.
- *    - show: false hides that type's card (and its big photo view). Its price still shows
- *      in section 9. Set it back to true once Kamna's own photo for that type is in place.
+ *    - show: false hides that type's card (and its big photo view), and its price in
+ *      section 9 too. Set it back to true once Kamna's own photo for that type is in place.
  *    - name / description: change freely (description shows only in the big photo view).
  *    - shortName (optional): a shorter name shown on the card on phones, so it fits one line.
  *      The full name is still used on bigger screens and in the big photo view.
@@ -185,9 +197,8 @@ export const mehndiTypes = {
     { name: 'Rajasthani', slug: 'rajasthani', description: 'I draw bold Rajasthani patterns with figures, jharokhas and dense detail.' },
     // Kamna's photo for this type: src/assets/types/real/arabic.webp  (which types still need one: README checklist)
     { name: 'Arabic', slug: 'arabic', description: 'I draw flowing Arabic vines and bold flowers with open space between them. It is quick to apply.' },
-    // HIDDEN until Kamna's own photo is saved as src/assets/types/real/mandala.webp - then change show to true.
-    // (The old stock photo had no confirmed licence and was removed.)
-    { name: 'Mandala', slug: 'mandala', show: false, description: 'I build round mandalas that grow from the centre outwards.' },
+    // Kamna's photo for this type: src/assets/types/real/mandala.webp  (which types still need one: README checklist)
+    { name: 'Mandala', slug: 'mandala', description: 'I build round mandalas that grow from the centre outwards.' },
     // Kamna's photo for this type: src/assets/types/real/modern-contemporary.webp  (which types still need one: README checklist)
     { name: 'Modern Contemporary', shortName: 'Modern', slug: 'modern-contemporary', description: 'I design fresh, modern patterns with clean lines for brides who want something different.' },
     // Kamna's photo for this type: src/assets/types/real/minimal-simple.webp  (which types still need one: README checklist)
@@ -264,18 +275,18 @@ export const testimonials = {
  *    - slug        leave alone: it must match a slug in section 7, so the
  *                  "See designs" link jumps to the right photo
  *    - featured    true = big card at the top. false = the "More designs" list
- *    - badge       optional short line of green text on a big card, e.g. 'Most popular'
+ *    - badge       optional short label in a gold pill on a big card's top corner, e.g. 'Most popular'
+ *    A design whose type is hidden in section 7 (show: false) is hidden here too.
  *
  *    pricePrefix is the small text above every price. Change it in this one
  *    place, or set it to '' to show only the price.
  * ------------------------------------------------------------------------ */
 export const pricing = {
   title: 'Prices',
-  intro: 'Every price here is a starting price. The final price depends on the design and the venue.',
+  intro: 'Every price here is a starting price. The final price depends on the design and the venue. Travel charges may apply.',
   currency: '₹',
   pricePrefix: 'Starting from',
   moreTitle: 'More designs',
-  note: 'Travel charges may apply.',
   designs: [
     {
       name: 'Bridal Mehndi',
@@ -351,11 +362,13 @@ export const pricing = {
  * ------------------------------------------------------------------------ */
 export const happyCustomers = {
   title: 'Happy customers',
-  intro: 'Real photos of my clients and their mehndi. Swipe to see more.',
+  intro: 'Real photos of my clients and their mehndi.',
+  // Added after the intro on touch screens only (computers get arrow buttons instead).
+  swipeHint: 'Swipe to see more.',
   mainStat: { value: 100, suffix: '+', label: 'Happy Customers' },
   smallStats: [
     { value: 60, suffix: '+', label: 'Brides' },
-    { value: 5, suffix: '+', label: 'Years of Experience' },
+    { value: 2, suffix: '+', label: 'Years of Experience' },
   ],
   // Real photos of happy customers for the moving photo wall, shown in this order.
   // To add one: save it in public/images/customers/ (portrait 4:5, about 640 x 800,
@@ -384,6 +397,9 @@ export const happyCustomers = {
  * ------------------------------------------------------------------------ */
 export const faq = {
   title: 'Questions brides ask me',
+  // Line and WhatsApp button next to the questions (under them on phones).
+  askLine: 'Still have a question?',
+  askButton: 'WhatsApp me',
   items: [
     {
       question: 'How early should I book my bridal mehndi?',

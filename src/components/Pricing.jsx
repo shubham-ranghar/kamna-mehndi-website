@@ -1,15 +1,19 @@
 import { pricing } from '../config.js'
-import { cx, formatRupees, priceBookingMessage, whatsappLink } from '../lib.js'
+import { bandTone, cardToneOn, cx, formatRupees, priceBookingMessage, shownDesigns, whatsappLink } from '../lib.js'
 import { shownTypeSlugs } from '../mehndiTypes.js'
 import { typeCardId } from './MehndiTypes.jsx'
+import Badge from './ui/Badge.jsx'
 import Button from './ui/Button.jsx'
 import Card from './ui/Card.jsx'
 import Section from './ui/Section.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
 
-const featured = pricing.designs.filter((design) => design.featured)
-const others = pricing.designs.filter((design) => !design.featured)
+// Designs whose mehndi type is hidden (show: false in config) are left out.
+const featured = shownDesigns.filter((design) => design.featured)
+const others = shownDesigns.filter((design) => !design.featured)
 const prefix = pricing.pricePrefix?.trim()
+const tone = bandTone('pricing')
+const cardTone = cardToneOn(tone)
 
 /**
  * "See designs": scrolls up to this style's photo in the Bridal & Engagement section
@@ -43,23 +47,29 @@ const bookHref = (design) => whatsappLink(priceBookingMessage(design))
 export default function Pricing() {
   return (
     // data-hide-fab: the floating WhatsApp button stays away (this section has its own Book buttons)
-    <Section id="pricing" tone="blush" aria-labelledby="pricing-title" data-hide-fab>
+    <Section id="pricing" tone={tone} aria-labelledby="pricing-title" data-hide-fab>
       <SectionHeading id="pricing-title" title={pricing.title} intro={pricing.intro} />
 
-      {/* Big cards: stacked on phones, side by side from tablet. Equal height; the button sits at the bottom. */}
+      {/* Big cards: stacked on phones, side by side from tablet, full container width. Equal height;
+          the button sits at the bottom. The badge ("Most popular") is a gold pill sitting on the
+          card's top edge, so it takes no room inside: every card has the same layout. */}
       {featured.length > 0 && (
-        <ul className="grid max-w-4xl items-stretch gap-6 md:grid-cols-2 lg:gap-8">
+        <ul className="grid items-stretch gap-6 md:grid-cols-2 lg:gap-8">
           {featured.map((design) => (
             <li key={design.slug} className="flex min-w-0">
               <Card
                 as="article"
+                tone={cardTone}
                 bordered
                 featured={Boolean(design.badge)}
                 aria-labelledby={`price-${design.slug}`}
-                className="flex w-full flex-col"
+                className="relative flex w-full flex-col"
               >
-                {/* "Most popular": plain green text above the name */}
-                {design.badge && <p className="mb-1 text-sm text-leaf">{design.badge}</p>}
+                {design.badge && (
+                  <Badge tone="gold" className="absolute top-0 right-6 -translate-y-1/2 lg:right-8">
+                    {design.badge}
+                  </Badge>
+                )}
 
                 <h3 id={`price-${design.slug}`} className="text-h3">
                   {design.name}
@@ -69,7 +79,9 @@ export default function Pricing() {
                 <p className="mt-2 md:mt-4">
                   <PricePrefix />
                   <span className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="font-heading text-[2.5rem] leading-tight text-maroon md:text-5xl">{formatRupees(design.price)}</span>
+                    <span className="font-heading text-[2.5rem] leading-tight text-maroon lining-nums md:text-5xl">
+                      {formatRupees(design.price)}
+                    </span>
                     {design.unit && <span className="text-sm text-cocoa">{design.unit}</span>}
                   </span>
                 </p>
@@ -89,11 +101,11 @@ export default function Pricing() {
           shown once above the list, no description or "See designs" (the photos are just above).
           From tablet: two columns with the description, per-row prefix and "See designs" link. */}
       {others.length > 0 && (
-        <div className="mt-8 max-w-4xl md:mt-16">
+        <div className="mt-8 md:mt-16">
           <h3 id="more-designs-title" className="mb-3 text-h3 md:mb-8">
             {pricing.moreTitle}
           </h3>
-          <Card as="div" bordered padded={false} className="px-4 py-1 md:px-6 md:py-2 lg:px-8 lg:py-4">
+          <Card as="div" tone={cardTone} bordered padded={false} className="px-4 py-1 md:px-6 md:py-2 lg:px-8 lg:py-4">
             {/* "Starting from" once, lined up above the price column (the Book buttons are 72px + 12px gap) */}
             {prefix && <p className="pt-2 pr-[5.25rem] text-right text-sm text-cocoa/80 md:hidden">{prefix}</p>}
             <ul aria-labelledby="more-designs-title" className="grid md:grid-cols-2 md:gap-x-12">
@@ -116,11 +128,12 @@ export default function Pricing() {
                   <div className="flex items-center gap-3 md:flex-col md:items-end md:gap-2 md:text-right">
                     <p className="text-right">
                       <PricePrefix className="hidden md:block" />
-                      <span className="block text-lg leading-none whitespace-nowrap text-maroon md:font-heading md:text-3xl">
+                      <span className="block text-lg leading-none whitespace-nowrap text-maroon lining-nums md:font-heading md:text-3xl">
                         {formatRupees(design.price)}
                       </span>
                     </p>
-                    <Button href={bookHref(design)} size="sm" className="min-h-11 min-w-18 md:min-h-12 md:min-w-20">
+                    {/* Outline: the big "Book This" buttons above stay the main action */}
+                    <Button href={bookHref(design)} variant="outline" size="sm" className="min-h-11 min-w-18 md:min-h-12 md:min-w-20">
                       Book<span className="sr-only">: {design.name}, on WhatsApp (opens in a new tab)</span>
                     </Button>
                   </div>
@@ -135,8 +148,6 @@ export default function Pricing() {
           </Card>
         </div>
       )}
-
-      <p className="mt-6 max-w-narrow text-base md:mt-12">{pricing.note}</p>
     </Section>
   )
 }

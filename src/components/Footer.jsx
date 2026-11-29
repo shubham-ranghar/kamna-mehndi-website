@@ -5,9 +5,12 @@ import Section from './ui/Section.jsx'
 
 const year = new Date().getFullYear()
 
-// Plain text links with a small icon (no circles), 48px tall for easy tapping
+// Plain text links with a small icon (no circles), 48px tall for easy tapping.
+// Hover: the text stays ivory (8.6:1 on maroon; gold text would be only 3.8:1) and the
+// gold underline turns into a thicker ivory one.
 const footerLink =
-  'inline-flex min-h-12 items-center gap-2 text-base text-ivory underline decoration-gold underline-offset-4 hover:text-gold'
+  'inline-flex min-h-12 items-center gap-2 text-base text-ivory underline decoration-gold underline-offset-4 ' +
+  'hover:decoration-ivory hover:decoration-2'
 
 /** Short footer: name, one line, WhatsApp / Instagram / Call, copyright. Left-aligned. */
 export default function Footer() {
