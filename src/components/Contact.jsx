@@ -35,7 +35,7 @@ function validate(values) {
   const errors = {}
   if (values.name.trim().length < 2) errors.name = 'Please enter your name.'
   if (!/^[6-9]\d{9}$/.test(cleanPhone(values.phone)))
-    errors.phone = 'Please enter a valid 10-digit Indian mobile number, e.g. 98765 43210.'
+    errors.phone = 'Please enter a valid 10-digit Indian mobile number.'
   if (!contact.eventTypes.includes(values.eventType)) errors.eventType = 'Please choose the type of event.'
   if (!values.date) errors.date = 'Please choose your event date.'
   else if (values.date < todayString()) errors.date = 'The event date cannot be in the past.'
@@ -302,7 +302,6 @@ export default function Contact() {
                     maxLength={16}
                     value={values.phone}
                     onChange={update}
-                    placeholder="98765 43210"
                   />
                 )}
               </Field>

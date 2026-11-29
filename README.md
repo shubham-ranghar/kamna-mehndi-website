@@ -69,7 +69,7 @@ Each place becomes its own choice in the form, and "Other" is always added at th
 
 - Change only the text **inside the quotes** `'like this'`. Keep the quotes and the commas.
 - WhatsApp number format: `91` followed by the 10-digit number, with no `+` and no spaces,
-  e.g. `'919812345678'`.
+  e.g. `'916396171022'`.
 - Prices are plain numbers, with no ₹ sign and no commas, e.g. `price: 3100,`
   The price under each photo and the price range Google shows update by themselves.
 - Look for the words **PLACEHOLDER** and **SAMPLE**. They mark details that are made up

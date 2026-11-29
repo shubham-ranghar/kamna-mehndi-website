@@ -30,12 +30,12 @@ export const site = {
   // Used for WhatsApp / Google link previews.
   url: 'https://kamna-ranghar-mehndi.netlify.app',
 
-  // PLACEHOLDER: phone number exactly as visitors should see it.
-  phoneDisplay: '+91 98765 43210',
-  // PLACEHOLDER: same number for the "Call Now" button: +91 then 10 digits, no spaces.
-  phone: '+919876543210',
-  // PLACEHOLDER: WhatsApp number: 91 then the 10 digit number. No +, no spaces.
-  whatsappNumber: '919876543210',
+  // Phone number exactly as visitors should see it.
+  phoneDisplay: '+91 63961 71022',
+  // Same number for the "Call Now" button: +91 then 10 digits, no spaces.
+  phone: '+916396171022',
+  // WhatsApp number: 91 then the 10 digit number. No +, no spaces.
+  whatsappNumber: '916396171022',
 
   // Instagram username WITHOUT the @
   instagramHandle: 'kamna_mhendi_art32',
