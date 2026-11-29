@@ -1,7 +1,7 @@
 import { hero, site } from '../config.js'
-import { bandTone, heroSizes, heroSrcset, whatsappLink } from '../lib.js'
+import { bandTone, heroSizes, heroSrcset, instagramUrl, whatsappLink } from '../lib.js'
 import Button from './ui/Button.jsx'
-import { WhatsAppIcon } from './ui/Icons.jsx'
+import { InstagramIcon, WhatsAppIcon } from './ui/Icons.jsx'
 import Section from './ui/Section.jsx'
 
 /**
@@ -46,6 +46,18 @@ export default function Hero() {
             View Prices
           </Button>
         </div>
+
+        {/* Instagram link under the buttons (a link, not a third button, so the buttons still fit one row) */}
+        <a
+          href={instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex min-h-12 max-w-full items-center gap-2 text-base hover:text-maroon md:mt-4"
+        >
+          <InstagramIcon className="size-5 shrink-0 text-maroon" />
+          <span className="truncate">@{site.instagramHandle}</span>
+          <span className="sr-only"> on Instagram (opens in a new tab)</span>
+        </a>
 
         {hero.trustLine && <p className="mt-4 text-base text-balance text-cocoa md:mt-6">{hero.trustLine}</p>}
       </div>
