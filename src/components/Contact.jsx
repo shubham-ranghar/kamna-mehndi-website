@@ -51,9 +51,10 @@ function locationText(values) {
   return values.location === OTHER ? `Other - ${values.locationOther.trim()}` : values.location
 }
 
-/** "Bridal" -> "bridal mehndi", "Other" -> "mehndi" */
+/** "Bridal" -> "bridal mehndi", "Guest mehndi" -> "guest mehndi" (not "guest mehndi mehndi"), "Other" -> "mehndi" */
 function mehndiFor(eventType) {
-  return eventType === 'Other' ? 'mehndi' : `${eventType.toLowerCase()} mehndi`
+  if (eventType === 'Other') return 'mehndi'
+  return `${eventType.toLowerCase().replace(/\s*mehndi$/, '')} mehndi`
 }
 
 function buildMessage(values) {
@@ -302,6 +303,7 @@ export default function Contact() {
                     maxLength={16}
                     value={values.phone}
                     onChange={update}
+                    placeholder="e.g. 98765 43210"
                   />
                 )}
               </Field>

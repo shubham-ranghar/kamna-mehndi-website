@@ -200,6 +200,24 @@
    Things Tailwind can't do cleanly
    ========================================================================== */
 
+/* Photos fade in once loaded (<Photo>, components/ui/Photo.jsx). Until then the box
+   behind them shows a soft gold tint (.photo-bg), so the page never has empty gaps. */
+.photo-fade {
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+.photo-fade.is-loaded {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-fade {
+    transition: none;
+  }
+}
+.photo-bg {
+  background-color: color-mix(in srgb, var(--color-gold) 16%, var(--color-ivory));
+}
+
 /* Happy customers photo row (full width, never moves by itself).
    The first and last photo line up with the page content (the 1200px container + gutter).
    Touch screens: swipe, no scrollbar. Mouse: a thin scrollbar to drag. */

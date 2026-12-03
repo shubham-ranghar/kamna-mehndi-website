@@ -1,19 +1,10 @@
 import { about, hero } from '../config.js'
+import { imageSizes, photo } from '../images.js'
 import { bandTone, plainText, textWithLinks } from '../lib.js'
 import { LeafIcon, MapPinIcon, SparkleIcon } from './ui/Icons.jsx'
+import Photo from './ui/Photo.jsx'
 import Section from './ui/Section.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
-
-/**
- * Photos in src/assets, by final URL. config.js can't import images itself (vite.config.js
- * reads it in Node), so aboutImage.src there is a plain 'src/assets/...' path, resolved here.
- * Same file as a Designs photo = same URL, so the browser downloads it only once.
- */
-const assetUrls = import.meta.glob(
-  ['../assets/**/*.webp', '../assets/**/*.jpg', '../assets/**/*.jpeg', '../assets/**/*.png'],
-  { eager: true, query: '?url', import: 'default' },
-)
-const resolveSrc = (src) => (src?.startsWith('src/assets/') ? assetUrls[`../${src.slice('src/'.length)}`] : src)
 
 /**
  * The About photo is shown only when aboutImage points to a photo that exists and is a
@@ -21,8 +12,11 @@ const resolveSrc = (src) => (src?.startsWith('src/assets/') ? assetUrls[`../${sr
  * the same picture twice in a row.
  */
 const heroFiles = [hero.heroImage, hero.heroImageMobile, hero.heroImageFallback]
-const image = { ...about.aboutImage, src: resolveSrc(about.aboutImage?.src) }
-const showPhoto = Boolean(image.src) && !heroFiles.includes(image.src)
+// A photo in src/assets comes in three sizes (images.js); one in "public" is used as it is.
+// width/height from config.js are kept for a "public" photo, whose size the build can't read.
+const picture = photo(about.aboutImage?.src)
+const image = picture && { ...about.aboutImage, ...picture }
+const showPhoto = Boolean(image?.src) && !heroFiles.includes(image.src)
 
 /** One small gold icon per highlight, in order (see config.js section 6). */
 const highlightIcons = [LeafIcon, SparkleIcon, MapPinIcon]
@@ -83,16 +77,20 @@ export default function About() {
         </div>
 
         {showPhoto && (
-          <div className="order-3 mt-8 w-full max-w-sm md:mt-12 lg:order-first lg:mt-0 lg:w-sm lg:shrink-0">
-            <img
+          <div className="photo-bg order-3 mt-8 w-full max-w-sm rounded-3xl md:mt-12 lg:order-first lg:mt-0 lg:w-sm lg:shrink-0">
+            <Photo
               src={image.src}
+              srcSet={image.srcSet}
+              sizes={image.srcSet ? imageSizes.about : undefined}
               alt={image.alt}
               width={image.width}
               height={image.height}
               loading="lazy"
               decoding="async"
               style={image.position ? { objectPosition: image.position } : undefined}
-              className="aspect-4/5 w-full rounded-3xl border border-gold/60 object-cover"
+              // Phones/tablets: never taller than 60% of the screen (object-cover trims the edges,
+              // objectPosition keeps the mehndi in view). Desktop: the full 4/5 frame.
+              className="aspect-4/5 max-h-[60svh] w-full rounded-3xl border border-gold/60 object-cover lg:max-h-none"
             />
           </div>
         )}

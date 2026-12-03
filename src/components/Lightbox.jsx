@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { imageSizes } from '../images.js'
 import Button from './ui/Button.jsx'
+import Photo from './ui/Photo.jsx'
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, WhatsAppIcon } from './ui/Icons.jsx'
 
 const SWIPE_DISTANCE = 50 // pixels a finger must travel to count as a swipe
@@ -40,9 +42,15 @@ export default function Lightbox({ images, index, label, onClose, onChange }) {
   // Preload only the next photo so "Next" feels instant without downloading them all.
   useEffect(() => {
     if (total < 2) return
+    const next = images[(index + 1) % total]
     const preload = new Image()
     preload.decoding = 'async'
-    preload.src = images[(index + 1) % total].src
+    // sizes and srcset first, so the browser preloads the same size the viewer will show
+    if (next.srcSet) {
+      preload.sizes = imageSizes.lightbox
+      preload.srcset = next.srcSet
+    }
+    preload.src = next.src
   }, [images, index, total])
 
   // Close button / backdrop / Esc all end up in the dialog's native "close" event.
@@ -140,9 +148,11 @@ export default function Lightbox({ images, index, label, onClose, onChange }) {
           {/* Phones: the photo uses the full screen width (whole photo, object-contain) */}
           <figure className="flex h-full min-h-0 w-full flex-1 flex-col items-center justify-center" data-backdrop>
             <div className="flex min-h-0 w-full flex-1 items-center justify-center" data-backdrop>
-              <img
+              <Photo
                 key={image.src}
                 src={image.src}
+                srcSet={image.srcSet}
+                sizes={image.srcSet ? imageSizes.lightbox : undefined}
                 alt={image.alt}
                 width={image.width ?? 800}
                 height={image.height ?? 1000}

@@ -1,9 +1,11 @@
 import { happyCustomers } from '../config.js'
+import { imageSizes, photo } from '../images.js'
 import { useCarousel } from '../hooks/useCarousel.js'
 import { bandTone, cardToneOn } from '../lib.js'
 import Card from './ui/Card.jsx'
 import CarouselControls from './ui/CarouselControls.jsx'
 import Container from './ui/Container.jsx'
+import Photo from './ui/Photo.jsx'
 import Section from './ui/Section.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
 
@@ -23,14 +25,18 @@ function Stat({ stat }) {
   )
 }
 
-function PhotoCard({ photo }) {
+/** One photo of the wall: from src/assets in three sizes (images.js), or from "public" as it is. */
+function PhotoCard({ item }) {
+  const image = { width: 400, height: 500, ...item, ...photo(item.src) }
   return (
-    <figure className="w-40 shrink-0 snap-start sm:w-56">
-      <img
-        src={photo.src}
-        alt={photo.alt}
-        width={photo.width ?? 400}
-        height={photo.height ?? 500}
+    <figure className="photo-bg w-40 shrink-0 snap-start rounded-xl sm:w-56">
+      <Photo
+        src={image.src}
+        srcSet={image.srcSet}
+        sizes={image.srcSet ? imageSizes.customer : undefined}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
         loading="lazy"
         decoding="async"
         draggable={false}
@@ -77,9 +83,9 @@ export default function HappyCustomers() {
         aria-label="Photos of happy customers, scroll sideways for more"
       >
         <ul className="photo-row-track flex w-max gap-4 sm:gap-6">
-          {photos.map((photo) => (
-            <li key={photo.src} data-slide>
-              <PhotoCard photo={photo} />
+          {photos.map((item) => (
+            <li key={item.src} data-slide>
+              <PhotoCard item={item} />
             </li>
           ))}
         </ul>

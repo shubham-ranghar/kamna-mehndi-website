@@ -5,6 +5,7 @@ import Badge from './ui/Badge.jsx'
 import Card from './ui/Card.jsx'
 import CarouselControls from './ui/CarouselControls.jsx'
 import { StarIcon } from './ui/Icons.jsx'
+import Photo from './ui/Photo.jsx'
 import Section from './ui/Section.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
 
@@ -21,7 +22,7 @@ function Stars({ rating = 5 }) {
 }
 
 /**
- * Bridal reviews row. Sits inside the Bridal & Engagement section, as its own band
+ * Bridal reviews row. Sits inside the My Mehndi Designs section, as its own band
  * directly under the mehndi types (the menu's "Reviews" link jumps here).
  * Only on the page when showReviews is true in config.js.
  * Phones: about 12% of the next card peeks in, plus dots and a "1 / 4" counter, so it is
@@ -70,15 +71,17 @@ export default function Testimonials() {
                 <p>“{item.quote}”</p>
               </blockquote>
               <figcaption className="mt-4 flex items-center gap-4">
-                <img
-                  src={item.photo}
-                  alt=""
-                  width="56"
-                  height="56"
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-square size-14 shrink-0 rounded-full object-cover"
-                />
+                <span className="photo-bg size-14 shrink-0 rounded-full">
+                  <Photo
+                    src={item.photo}
+                    alt=""
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-square size-14 rounded-full object-cover"
+                  />
+                </span>
                 <span className="min-w-0">
                   <span className="block font-heading text-xl text-maroon">{item.name}</span>
                   <span className="block text-sm text-cocoa">Bride, {item.date}</span>

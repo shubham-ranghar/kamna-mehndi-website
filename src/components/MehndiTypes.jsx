@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { mehndiTypes, site } from '../config.js'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js'
+import { imageSizes } from '../images.js'
 import { typeCards } from '../mehndiTypes.js'
 import { bandTone, bookingMessage, cx, instagramUrl, whatsappLink } from '../lib.js'
 import Lightbox from './Lightbox.jsx'
 import { InstagramIcon } from './ui/Icons.jsx'
+import Photo from './ui/Photo.jsx'
 import { anchorOffset } from './ui/Section.jsx'
 
 const HIGHLIGHT_MS = 2000
@@ -99,9 +101,11 @@ export default function MehndiTypes() {
                 anchorOffset,
               )}
             >
-              <span className="block overflow-hidden rounded-2xl bg-ivory">
-                <img
+              <span className="photo-bg block overflow-hidden rounded-2xl">
+                <Photo
                   src={type.image.src}
+                  srcSet={type.image.srcSet}
+                  sizes={imageSizes.typeTile}
                   alt={type.image.alt}
                   width={type.image.width}
                   height={type.image.height}

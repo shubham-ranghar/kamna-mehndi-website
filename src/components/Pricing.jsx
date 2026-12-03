@@ -16,7 +16,7 @@ const tone = bandTone('pricing')
 const cardTone = cardToneOn(tone)
 
 /**
- * "See designs": scrolls up to this style's photo in the Bridal & Engagement section
+ * "See designs": scrolls up to this style's photo in the My Mehndi Designs section
  * and rings it in gold (handled by MehndiTypes, which listens for "#type-<slug>" links).
  * The visible link is 32px tall; an invisible ::after layer makes the tap area 44px.
  */

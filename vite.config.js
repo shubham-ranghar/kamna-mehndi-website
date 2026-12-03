@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
+import { imagetools } from 'vite-imagetools'
 import { site, seo, business, hero, faq, serviceAreas } from './src/config.js'
 import { heroSizes, heroSrcset, priceRange } from './src/lib.js'
 
@@ -96,5 +97,6 @@ function htmlFromConfig() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), htmlFromConfig()],
+  // imagetools: makes the smaller copies of the photos in src/assets (see src/images.js)
+  plugins: [react(), tailwindcss(), imagetools(), htmlFromConfig()],
 })

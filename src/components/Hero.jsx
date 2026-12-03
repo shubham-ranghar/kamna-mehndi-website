@@ -63,8 +63,9 @@ export default function Hero() {
       </div>
 
       {/* Photo: 4/5 frame (same shape as the photo, so her face and hands are never cropped).
-          Phones: .hero-photo in index.css (height max 38svh). Loads straight away: it is the first thing visitors see. */}
-      <div className="hero-photo order-first mx-auto md:order-none">
+          Phones: .hero-photo in index.css (height max 38svh). Loads straight away: it is the first thing visitors see.
+          It has the soft photo background but no fade-in, so the most important photo is never held back. */}
+      <div className="hero-photo photo-bg order-first mx-auto rounded-3xl md:order-none">
         <picture>
           <source type="image/webp" srcSet={heroSrcset} sizes={heroSizes} />
           <img

@@ -6,7 +6,7 @@ import Section, { anchorOffset } from './ui/Section.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
 
 /**
- * "Bridal & Engagement Mehndi": the 8 mehndi types (one photo each), with the
+ * "My Mehndi Designs" (#designs): the 8 mehndi types (one photo each), with the
  * bridal reviews carousel directly below it in the same section (only when showReviews is true).
  * Two standard bands keep the page's alternating rhythm (colours: bandTone in lib.js).
  */

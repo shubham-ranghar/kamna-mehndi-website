@@ -93,7 +93,7 @@ export const business = {
  * ------------------------------------------------------------------------ */
 export const navLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'Designs', href: '#bridal-engagement' },
+  { label: 'Designs', href: '#designs' },
   { label: 'Prices', href: '#pricing' },
   { label: 'Reviews', href: '#reviews' },
   { label: 'FAQ', href: '#faq' },
@@ -133,10 +133,10 @@ export const about = {
   paragraphs: [
     'Most of my bookings are brides, so bridal mehndi is the work I know best: hands and feet, front and back, with the fine detail a wedding needs.',
     'I use natural, organic henna. When you scrape it off, the stain is orange, and it turns deep brown over the next day or two.',
-    // [my photos](#bridal-engagement) = the words "my photos" become a link to the Designs
+    // [my photos](#designs) = the words "my photos" become a link to the Designs
     // section. Keep the square and round brackets exactly like this. Links can only point to a
     // section on this page (# then the section id, e.g. #pricing or #happy-customers).
-    'I can put names, a wedding date or initials into your design. In [my photos](#bridal-engagement) you can see a groom’s name written in Hindi and a wedding date on a bride’s hands.',
+    'I can put names, a wedding date or initials into your design. In [my photos](#designs) you can see a groom’s name written in Hindi and a wedding date on a bride’s hands.',
   ],
   // A short list under the text, each line with a small gold icon in front of it.
   // The icons go in this order: leaf, sparkle, map pin (any extra lines get a sparkle).
@@ -163,14 +163,15 @@ export const about = {
 }
 
 /* --------------------------------------------------------------------------
- * 7. BRIDAL & ENGAGEMENT MEHNDI (one photo per mehndi type)
+ * 7. MY MEHNDI DESIGNS (one photo per mehndi type)
  *
  *    PHOTOS - nothing to type here. Each type shows ONE photo, found by its slug:
  *      1. Kamna's own photo:  src/assets/types/real/<slug>.webp  (or .jpg / .jpeg / .png)
  *      2. if there is none:   src/assets/types/stock/<slug>.webp  (temporary stock photo)
  *      3. if there is none:   a "photo coming soon" picture drawn by the site
  *    So adding Kamna's photo = save it as e.g. src/assets/types/real/arabic.webp. Done.
- *    (Portrait 4:5 photos look best, about 1000 px wide, under 200 KB.)
+ *    (Portrait 4:5 photos look best, at least 1000 px wide. Smaller copies for phones are
+ *    made automatically when the site is built.)
  *
  *    TYPES - shown in this order.
  *    - show: false hides that type's card (and its big photo view), and its price in
@@ -182,8 +183,9 @@ export const about = {
  *    - the price under each photo comes from section 9 (PRICING), matched by slug.
  * ------------------------------------------------------------------------ */
 export const mehndiTypes = {
-  id: 'bridal-engagement',
-  title: 'Bridal & Engagement Mehndi',
+  // id = the section's address on the page (#designs). The menu link and the About "my photos" link use it.
+  id: 'designs',
+  title: 'My Mehndi Designs',
   intro: 'I do mehndi for weddings, roka, sagai and ring ceremonies. Tap a photo to see the full design.',
 
   types: [
@@ -371,29 +373,30 @@ export const happyCustomers = {
     { value: 2, suffix: '+', label: 'Years of Experience' },
   ],
   // Real photos of happy customers for the moving photo wall, shown in this order.
-  // To add one: save it in public/images/customers/ (portrait 4:5, about 640 x 800,
-  // WebP or JPG under 150 KB) and copy a line below with its file name.
+  // To add one: save it in src/assets/customers/ (portrait 4:5, at least 640 x 800, WebP or JPG)
+  // and copy a line below with its file name. Smaller copies for phones are made automatically
+  // when the site is built, so the original can be a normal good-quality photo.
   // "alt" = what the photo shows (not shown on the page; read aloud to blind visitors and used by Google).
   photos: [
-    { src: '/images/customers/bride-showing-bridal-mehndi.webp', width: 640, height: 800, alt: 'A smiling bride in a blue gown showing her bridal mehndi on both arms' },
-    { src: '/images/customers/client-showing-sister-of-the-bride-mehndi.webp', width: 640, height: 800, alt: 'A smiling client at a wedding showing her "Sister of the Bride" mehndi on both palms' },
-    { src: '/images/customers/client-showing-anniversary-mehndi.webp', width: 640, height: 800, alt: 'A smiling client showing her 2nd anniversary mehndi on both palms, sitting with a friend' },
-    { src: '/images/customers/sister-of-the-bride-palms.webp', width: 640, height: 800, alt: 'Both palms with "Sister of the Bride" written in a square frame, a lotus diamond and wrist cuffs' },
-    { src: '/images/customers/bridal-arm-with-groom-name.webp', width: 640, height: 800, alt: "Full-arm bridal mehndi with a palace, peacock, elephants and the groom's name written in Hindi" },
-    { src: '/images/customers/bridal-feet-lotus-peacock.webp', width: 640, height: 800, alt: 'Bridal feet mehndi with lotus flowers, leafy vines and peacocks' },
-    { src: '/images/customers/palm-peacock-mehndi.webp', width: 640, height: 800, alt: 'Palm mehndi on both hands with a flowing peacock design and patterned fingers' },
-    { src: '/images/customers/palm-peacock-elephant.webp', width: 640, height: 800, alt: 'Palm mehndi with a peacock, lotus flowers and an elephant on the wrist' },
-    { src: '/images/customers/client-showing-full-hand-mehndi.webp', width: 640, height: 800, alt: 'A client in a pink top showing full-hand mehndi on both hands, sitting with a friend' },
-    { src: '/images/customers/bridal-feet-lotus-shell.webp', width: 640, height: 800, alt: 'Feet mehndi with lotus anklets, a round lotus medallion on each foot and patterned toes' },
-    { src: '/images/customers/bridal-hand-wedding-date.webp', width: 640, height: 800, alt: 'Dark bridal mehndi on both hands with the wedding date and initials in the design' },
-    { src: '/images/customers/full-arm-bridal-mehndi.webp', width: 640, height: 800, alt: 'Full-arm bridal mehndi with bands of fine patterns from the fingers to the elbow' },
-    { src: '/images/customers/sister-of-the-bride-closeup.webp', width: 640, height: 800, alt: 'Close-up of "Sister of the Bride" palm mehndi with fine lattice wrist cuffs' },
-    { src: '/images/customers/bridal-feet-elephant.webp', width: 640, height: 800, alt: 'Bridal feet mehndi with lotus flowers, elephants and roses' },
-    { src: '/images/customers/anniversary-mehndi-both-palms.webp', width: 640, height: 800, alt: 'Both palms with full mehndi, "2nd Anniversary" and the couple\'s initials in the centre' },
-    { src: '/images/customers/palm-peacock-mehndi-both-hands.webp', width: 640, height: 800, alt: 'Both palms side by side with peacock mehndi running from the wrist to the fingers' },
-    { src: '/images/customers/today-bride-both-hands.webp', width: 640, height: 800, alt: 'Both hands of a bride with full bridal mehndi, elephants and peacocks' },
-    { src: '/images/customers/full-hand-mehndi.webp', width: 640, height: 800, alt: 'A client holding up her hand to show detailed full-hand mehndi' },
-    { src: '/images/customers/palm-peacock-elephant-closeup.webp', width: 640, height: 800, alt: 'Close-up of palm mehndi with a peacock, lotus flowers and an elephant' },
+    { src: 'src/assets/customers/client-showing-anniversary-mehndi.webp', width: 640, height: 800, alt: 'A smiling client showing her 2nd anniversary mehndi on both palms, sitting with a friend' },
+    { src: 'src/assets/customers/bride-showing-bridal-mehndi.webp', width: 640, height: 800, alt: 'A smiling bride in a blue gown showing her bridal mehndi on both arms' },
+    { src: 'src/assets/customers/client-showing-sister-of-the-bride-mehndi.webp', width: 640, height: 800, alt: 'A smiling client at a wedding showing her "Sister of the Bride" mehndi on both palms' },
+    { src: 'src/assets/customers/sister-of-the-bride-palms.webp', width: 640, height: 800, alt: 'Both palms with "Sister of the Bride" written in a square frame, a lotus diamond and wrist cuffs' },
+    { src: 'src/assets/customers/bridal-arm-with-groom-name.webp', width: 640, height: 800, alt: "Full-arm bridal mehndi with a palace, peacock, elephants and the groom's name written in Hindi" },
+    { src: 'src/assets/customers/bridal-feet-lotus-peacock.webp', width: 640, height: 800, alt: 'Bridal feet mehndi with lotus flowers, leafy vines and peacocks' },
+    { src: 'src/assets/customers/palm-peacock-mehndi.webp', width: 640, height: 800, alt: 'Palm mehndi on both hands with a flowing peacock design and patterned fingers' },
+    { src: 'src/assets/customers/palm-peacock-elephant.webp', width: 640, height: 800, alt: 'Palm mehndi with a peacock, lotus flowers and an elephant on the wrist' },
+    { src: 'src/assets/customers/client-showing-full-hand-mehndi.webp', width: 640, height: 800, alt: 'A client in a pink top showing full-hand mehndi on both hands, sitting with a friend' },
+    { src: 'src/assets/customers/bridal-feet-lotus-shell.webp', width: 640, height: 800, alt: 'Feet mehndi with lotus anklets, a round lotus medallion on each foot and patterned toes' },
+    { src: 'src/assets/customers/bridal-hand-wedding-date.webp', width: 640, height: 800, alt: 'Dark bridal mehndi on both hands with the wedding date and initials in the design' },
+    { src: 'src/assets/customers/full-arm-bridal-mehndi.webp', width: 640, height: 800, alt: 'Full-arm bridal mehndi with bands of fine patterns from the fingers to the elbow' },
+    { src: 'src/assets/customers/sister-of-the-bride-closeup.webp', width: 640, height: 800, alt: 'Close-up of "Sister of the Bride" palm mehndi with fine lattice wrist cuffs' },
+    { src: 'src/assets/customers/bridal-feet-elephant.webp', width: 640, height: 800, alt: 'Bridal feet mehndi with lotus flowers, elephants and roses' },
+    { src: 'src/assets/customers/anniversary-mehndi-both-palms.webp', width: 640, height: 800, alt: 'Both palms with full mehndi, "2nd Anniversary" and the couple\'s initials in the centre' },
+    { src: 'src/assets/customers/palm-peacock-mehndi-both-hands.webp', width: 640, height: 800, alt: 'Both palms side by side with peacock mehndi running from the wrist to the fingers' },
+    { src: 'src/assets/customers/today-bride-both-hands.webp', width: 640, height: 800, alt: 'Both hands of a bride with full bridal mehndi, elephants and peacocks' },
+    { src: 'src/assets/customers/full-hand-mehndi.webp', width: 640, height: 800, alt: 'A client holding up her hand to show detailed full-hand mehndi' },
+    { src: 'src/assets/customers/palm-peacock-elephant-closeup.webp', width: 640, height: 800, alt: 'Close-up of palm mehndi with a peacock, lotus flowers and an elephant' },
   ],
 }
 
@@ -447,7 +450,7 @@ export const contact = {
   line: 'Message me on WhatsApp, call me, or fill in the form below.',
   advanceNote: 'For a bridal date in the wedding season (November to February), please book early.',
   // Options (buttons) for "Event type" in the form.
-  eventTypes: ['Bridal', 'Engagement', 'Other'],
+  eventTypes: ['Bridal', 'Engagement', 'Guest mehndi', 'Other'],
   // Options (buttons) for "Location" in the form, built from serviceArea in section 1.
   // Choosing "Other" shows a box to type the area or venue.
   locationOptions: [...serviceAreas, 'Other'],

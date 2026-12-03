@@ -1,4 +1,5 @@
 import { mehndiTypes, pricing, site } from './config.js'
+import { typeImages } from './images.js'
 import { priceWithPrefix } from './lib.js'
 
 /**
@@ -8,25 +9,15 @@ import { priceWithPrefix } from './lib.js'
  *   3. else that type's OWN drawn placeholder (its own motif and name, never another type's photo).
  * Adding Kamna's photo as real/<slug>.webp automatically replaces the stock photo.
  *
- * import.meta.glob (Vite): patterns must be plain strings, one per file type.
- * `query: '?url'` + `import: 'default'` gives each file's final URL; `eager: true`
- * resolves them at build time (only short URL strings, the photos load when shown).
+ * The photos are resized when the site is built: see src/images.js.
  */
-const realFiles = import.meta.glob(
-  ['./assets/types/real/*.webp', './assets/types/real/*.jpg', './assets/types/real/*.jpeg', './assets/types/real/*.png'],
-  { eager: true, query: '?url', import: 'default', caseSensitive: false },
-)
-const stockFiles = import.meta.glob('./assets/types/stock/*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-  caseSensitive: false,
-})
+const realFiles = Object.fromEntries(Object.entries(typeImages).filter(([path]) => path.startsWith('./assets/types/real/')))
+const stockFiles = Object.fromEntries(Object.entries(typeImages).filter(([path]) => path.startsWith('./assets/types/stock/')))
 
 const PHOTO_FILE = /^(.+)\.(webp|jpe?g|png)$/i
 
 /**
- * { './assets/types/real/arabic.webp': url } -> { arabic: url }
+ * { './assets/types/real/arabic.webp': photo } -> { arabic: photo }
  * The part before the extension must equal the slug exactly. If a slug has several
  * file types, .webp wins, then the others in alphabetical order (always the same result).
  */
@@ -127,11 +118,13 @@ function fromPrice(slug) {
 /**
  * Everything the types grid needs, in config order, leaving out types with show: false.
  * Each entry's image belongs to THAT slug only:
- * [{ name, slug, description, price, image: { src, alt, width, height }, source: 'real' | 'stock' | 'placeholder' }]
+ * [{ name, slug, description, price, image: { src, srcSet?, alt, width, height }, source: 'real' | 'stock' | 'placeholder' }]
  */
 export const typeCards = mehndiTypes.types.filter((type) => type.show !== false).map((type, index) => {
   const source = real[type.slug] ? 'real' : stock[type.slug] ? 'stock' : 'placeholder'
-  const src = source === 'real' ? real[type.slug] : source === 'stock' ? stock[type.slug] : placeholder(type, index)
+  // A photo: { src, srcSet, width, height } (three sizes, see images.js). The drawn placeholder is one square SVG.
+  const picture =
+    source === 'real' ? real[type.slug] : source === 'stock' ? stock[type.slug] : { src: placeholder(type, index), width: 800, height: 800 }
   // Alt text is read aloud / used by Google, never shown on the page.
   const alt =
     source === 'real'
@@ -143,13 +136,9 @@ export const typeCards = mehndiTypes.types.filter((type) => type.show !== false)
     ...type,
     source,
     price: fromPrice(type.slug),
-    image: {
-      src,
-      alt,
-      // Photos can be any size: cards crop to a square (1:1). These reserve the space while loading.
-      width: 1000,
-      height: 1000,
-    },
+    // Photos can be any size: cards crop them to a square (1:1). width/height are the photo's
+    // real shape, which the full-screen viewer uses to reserve space while it loads.
+    image: { ...picture, alt },
   }
 })
 

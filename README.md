@@ -51,7 +51,7 @@ Open **`src/config.js`** in any text editor (Notepad works, but the free
 | Menu links | Section **4** |
 | Top banner text and the 3 trust points | Section **5. HERO** |
 | About text | Section **6. ABOUT** |
-| Mehndi types (one photo each), and hiding a type | Section **7. BRIDAL & ENGAGEMENT MEHNDI** |
+| Mehndi types (one photo each), and hiding a type | Section **7. MY MEHNDI DESIGNS** |
 | Reviews / testimonials, and showing or hiding them (`showReviews`) | Section **8. BRIDAL FEEDBACK** |
 | Prices, "Starting from" text, which designs get the big cards | Section **9. PRICING** |
 | "100+ Happy Customers" numbers and the photo wall | Section **10** |
@@ -88,14 +88,24 @@ The terminal running `npm run dev` will show the line number of the mistake.
 
 ## 4. Replacing the photos
 
-All photos live in **`public/images/`**, in these folders:
+Most photos live in **`public/images/`**, in these folders. The mehndi type photos and the
+happy customer photos live in **`src/assets/`** instead, so the site can make small copies of
+them for phones automatically (see below).
 
 | Folder | Used for |
 | --- | --- |
 | `hero` | Kamna's photo at the top (`kamna-hero.jpg` plus two WebP sizes; portrait 4:5) and the WhatsApp preview picture `kamna-og.jpg` |
 | `about` | Optional photo for the About section (portrait 4:5). Until you add one, About shows the Indian Traditional photo (`src/assets/types/real/indian-traditional.webp`). Change it in `config.js` section 6 (`aboutImage`) |
-| `customers` | Moving photo wall of happy customers (13 real photos, portrait 4:5, 640 × 800 WebP, named by what they show, e.g. `bridal-feet-elephant.webp`). Add one by saving it here and copying a line in `config.js` section 10 |
 | `testimonials` | Small round photos next to each review (square, about 200 × 200 px) |
+
+| Folder in `src/assets/` | Used for |
+| --- | --- |
+| `customers` | Photo wall of happy customers (portrait 4:5, at least 640 × 800, named by what they show, e.g. `bridal-feet-elephant.webp`). Add one by saving it here and copying a line in `config.js` section 10 |
+| `types/real` | One photo per mehndi type (see below) |
+
+Photos in `src/assets/` are resized automatically when the site is built: each one is saved in
+three widths as WebP, and every phone or computer downloads only the size it needs. So you can
+save a normal good-quality photo there; it does not need shrinking first.
 
 **Photo tips:**
 
@@ -107,8 +117,8 @@ All photos live in **`public/images/`**, in these folders:
 **Two ways to replace a photo:**
 
 1. **Easiest:** put your photo in the right folder, then in `config.js` change the `src`
-   to its file name. For example, change `'/images/customers/full-hand-mehndi.webp'` to
-   `'/images/customers/bridal-hands-december.jpg'`. Use short names that say what the
+   to its file name. For example, change `'src/assets/customers/full-hand-mehndi.webp'` to
+   `'src/assets/customers/bridal-hands-december.jpg'`. Use short names that say what the
    photo shows (lowercase, words joined with `-`), not camera names like `IMG_2041.jpg`.
 2. Or give your photo **exactly the same name** as the placeholder (including the ending,
    e.g. `.svg`). This only works if your file really is that type, so option 1 is better
@@ -118,7 +128,7 @@ Also update the photo's **`alt`** text (a short description, read aloud to blind
 and used by Google), and its **`width`** and **`height`** if you know them.
 (Right-click the photo, then Properties, then Details on Windows; or Get Info on a Mac.)
 
-### Photos for the mehndi types (Bridal & Engagement section)
+### Photos for the mehndi types (My Mehndi Designs section)
 
 Each of the 8 mehndi types shows **one photo**. The site picks it by itself from the file name
 (it must be exactly the type's name below, in small letters), so there's nothing to type in
